@@ -126,86 +126,31 @@ body {
   display: none;
 }
 
-/* ==================== LOGO PLATAFORMA 9 ¾ (CSS + SVG) ==================== */
+/* ==================== LOGO PLATAFORMA 9 ¾ ==================== */
 .platform-sign-wrapper {
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.4rem;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .platform-insignia {
-  width: 152px;
-  height: 152px;
+  width: 156px;
+  height: 156px;
   border-radius: 50%;
-  background: #6c1f28;
-  border: 4px solid var(--gold-antique);
-  box-shadow:
-    0 0 18px rgba(214, 178, 110, 0.32),
-    0 16px 35px rgba(0, 0, 0, 0.72);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.curved-text-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.sign-text-top {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 9.5px;
-  font-weight: 700;
-  fill: var(--gold-antique);
-  letter-spacing: 0.14em;
-}
-
-.sign-center-circle {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: #070707;
-  border: 2px solid var(--gold-antique);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 12px rgba(214, 178, 110, 0.14);
-}
-
-.sign-num-large {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 46px;
-  font-weight: 700;
-  color: var(--parchment);
-  line-height: 1;
+  overflow: hidden;
   display: inline-flex;
-  align-items: flex-start;
-  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 22px rgba(214, 178, 110, 0.28),
+    0 16px 35px rgba(0, 0, 0, 0.72);
 }
 
-.sign-fraction {
-  font-size: 23px;
-  font-weight: 700;
-  color: var(--gold-antique);
-  line-height: 1;
-  margin-top: 3px;
-}
-
-.sign-text-bottom {
-  position: absolute;
-  bottom: 9px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--gold-antique);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.insignia-svg {
+  width: 156px;
+  height: 156px;
+  display: block;
 }
 
 .gate-kicker {
