@@ -127,37 +127,25 @@ body {
 }
 
 .platform-sign {
-  width: 122px;
-  height: 122px;
-  margin: 0 auto 1.6rem;
+  width: 146px;
+  height: 146px;
+  margin: 0 auto 1.5rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fbf8f1, #e4dccb);
-  border: 5px solid #1e1e1e;
-  box-shadow: 0 0 0 3px var(--gold-antique), 0 16px 35px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  border: 3px solid var(--gold-antique);
+  box-shadow: 0 0 28px rgba(214, 178, 110, 0.28), 0 16px 35px rgba(0, 0, 0, 0.7);
+  background: #090606;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #141414;
 }
 
-.sign-top {
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  margin-bottom: 0.1rem;
-}
-
-.sign-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.55rem;
-  font-weight: 700;
-  line-height: 0.95;
-}
-
-.sign-num small {
-  font-size: 1.45rem;
-  vertical-align: super;
+.platform-sign img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: lighten;
 }
 
 .gate-kicker {
