@@ -126,32 +126,38 @@ body {
   display: none;
 }
 
-/* ==================== LOGO PLATAFORMA 9 ¾ ==================== */
-.platform-sign-wrapper {
-  margin: 0 auto 1.4rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.platform-insignia {
-  width: 160px;
-  height: 160px;
-  flex: 0 0 160px;
+.platform-sign {
+  width: 122px;
+  height: 122px;
+  margin: 0 auto 1.6rem;
   border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid var(--gold-antique);
-  box-shadow: 0 0 22px rgba(214, 178, 110, 0.28), 0 16px 35px rgba(0, 0, 0, 0.72);
-  background: #070707;
+  background: radial-gradient(circle at 35% 30%, #fbf8f1, #e4dccb);
+  border: 5px solid #1e1e1e;
+  box-shadow: 0 0 0 3px var(--gold-antique), 0 16px 35px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #141414;
 }
 
-.platform-insignia img {
-  width: 160px;
-  height: 160px;
-  max-width: 160px;
-  max-height: 160px;
-  object-fit: cover;
-  display: block;
+.sign-top {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.1rem;
+}
+
+.sign-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.sign-num small {
+  font-size: 1.45rem;
+  vertical-align: super;
 }
 
 .gate-kicker {
