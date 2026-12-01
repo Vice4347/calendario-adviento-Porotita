@@ -35,8 +35,47 @@
 
     <div id="stage-platform" class="gate-stage">
       <div class="platform-sign-wrapper">
-        <div class="platform-insignia">
-          <img src="assets/platform-9-3-4.png" alt="Platform 9 ¾ Hogwarts Express" />
+        <div class="platform-insignia" aria-label="Platform 9 ¾ Hogwarts Express">
+          <svg viewBox="0 0 200 200" width="164" height="164" class="insignia-svg" aria-hidden="true">
+            <defs>
+              <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100" />
+              <path id="bottomArc" d="M 22,106 A 78,78 0 0,0 178,106" />
+            </defs>
+
+            <!-- Aro exterior burdeos -->
+            <circle cx="100" cy="100" r="96" fill="#8b2630" stroke="#181010" stroke-width="4" />
+
+            <!-- Círculo central blanco crema con borde oscuro -->
+            <circle cx="100" cy="100" r="61" fill="#f7f4ec" stroke="#181010" stroke-width="3" />
+
+            <!-- Puntos dorados laterales -->
+            <circle cx="18" cy="100" r="5" fill="#e8aa38" />
+            <circle cx="182" cy="100" r="5" fill="#e8aa38" />
+
+            <!-- Texto superior curvo PLATFORM -->
+            <text fill="#e8aa38" font-family="'Cormorant Garamond', Georgia, serif" font-size="18.5" font-weight="700" letter-spacing="3.5">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">PLATFORM</textPath>
+            </text>
+
+            <!-- Número 9 grande a la izquierda -->
+            <text x="74" y="126" text-anchor="middle" fill="#141010" font-family="'Cormorant Garamond', Georgia, serif" font-size="88" font-weight="700">
+              9
+            </text>
+
+            <!-- Fracción 3/4 apilada a la derecha -->
+            <text x="119" y="95" text-anchor="middle" fill="#141010" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="700">
+              3
+            </text>
+            <line x1="102" y1="102" x2="136" y2="102" stroke="#141010" stroke-width="3.2" stroke-linecap="round" />
+            <text x="119" y="135" text-anchor="middle" fill="#141010" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="700">
+              4
+            </text>
+
+            <!-- Texto inferior curvo derecho HOGWARTS EXPRESS -->
+            <text fill="#e8aa38" font-family="'Cormorant Garamond', Georgia, serif" font-size="14.5" font-weight="700" letter-spacing="2">
+              <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">HOGWARTS EXPRESS</textPath>
+            </text>
+          </svg>
         </div>
       </div>
 
@@ -82,46 +121,4 @@
       <p id="hero-message" class="hero-message">
         Este diciembre, cada día tienes un pequeño hechizo y una sorpresa hasta Navidad. Abre una puerta por día… sin usar Giratiempos.
       </p>
-      <p id="hero-signoff" class="hero-signoff">Con cariño, tu mago favorito</p>
-
-      <div class="progress-bar-container">
-        <div class="progress-info">
-          <span id="progress-text">0 de 24 puertas abiertas</span>
-          <span id="today-label"></span>
-        </div>
-        <div class="progress-track">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-      </div>
-    </header>
-
-    <main class="container">
-      <section id="calendar-grid" class="bento-grid" aria-label="Calendario de Adviento">
-        <!-- Las 24 tarjetas se generan desde app.js -->
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>🐍 Hogwarts · Estandartes de Slytherin · Diciembre ✦</p>
-    </footer>
-  </div>
-
-  <!-- Modal para ver el contenido del día -->
-  <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button id="close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
-      <div id="modal-tag" class="modal-tag">PUERTA #1</div>
-      <h2 id="modal-title" class="modal-title"></h2>
-      <div id="modal-media" class="modal-media"></div>
-      <p id="modal-body" class="modal-body"></p>
-      <div id="modal-voucher" class="modal-voucher hidden"></div>
-    </div>
-  </div>
-
-  <!-- Aviso inferior -->
-  <div id="toast" class="toast hidden"></div>
-
-  <script src="dias.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+      <p id
