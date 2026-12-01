@@ -34,8 +34,23 @@
     <div class="brick-wall-overlay"></div>
 
     <div id="stage-platform" class="gate-stage">
-      <div class="platform-sign">
-        <img src="assets/platform-9-3-4.png" alt="Platform 9 ¾ Hogwarts Express" />
+      <div class="platform-sign-wrapper">
+        <div class="platform-insignia" aria-label="Platform 9 ¾ Hogwarts Express">
+          <svg viewBox="0 0 100 100" class="curved-text-svg" aria-hidden="true">
+            <path id="curvePath" d="M 12,50 A 38,38 0 1,1 88,50" fill="transparent" />
+            <text>
+              <textPath href="#curvePath" startOffset="50%" text-anchor="middle" class="sign-text-top">
+                PLATFORM
+              </textPath>
+            </text>
+          </svg>
+
+          <div class="sign-center-circle">
+            <span class="sign-num-large">9<span class="sign-fraction">¾</span></span>
+          </div>
+
+          <span class="sign-text-bottom">HOGWARTS EXPRESS</span>
+        </div>
       </div>
 
       <p id="gate-kicker" class="gate-kicker">KING'S CROSS · DICIEMBRE 2026</p>
