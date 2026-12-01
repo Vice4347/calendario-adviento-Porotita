@@ -3,20 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendario de Adviento · Andén 9 ¾ &amp; Slytherin</title>
+  <title>Calendario de Adviento · Hogwarts &amp; Slytherin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Escenario atmosférico de Hogwarts y estandartes de Slytherin -->
+  <div class="hogwarts-backdrop" aria-hidden="true">
+    <div class="castle-silhouette"></div>
+    <div class="castle-windows"></div>
+    <div class="slytherin-banners">
+      <div class="banner banner-left">
+        <span class="banner-emblem">🐍</span>
+        <span class="banner-label">SLYTHERIN</span>
+      </div>
+      <div class="banner banner-right">
+        <span class="banner-emblem">✦</span>
+        <span class="banner-label">HOGWARTS</span>
+      </div>
+    </div>
+  </div>
+
   <canvas id="particles-canvas"></canvas>
 
   <!-- ==================== SECUENCIA ANDÉN 9 ¾ -> EXPRESO ==================== -->
   <section id="platform-gate" class="platform-gate" aria-label="Andén 9 y tres cuartos">
     <div class="brick-wall-overlay"></div>
 
-    <!-- Paso 1: Muro de ladrillos y placa Andén 9 3/4 -->
     <div id="stage-platform" class="gate-stage">
       <div class="platform-sign">
         <span class="sign-top">PLATFORM</span>
@@ -40,7 +55,6 @@
       <p class="gate-hint">Toca tu boleto para atravesar el andén</p>
     </div>
 
-    <!-- Paso 2: Transición del tren hacia el calendario -->
     <div id="stage-train" class="gate-stage train-stage hidden" aria-hidden="true">
       <div class="steam-cloud"></div>
       <div class="express-train">
@@ -54,14 +68,13 @@
           <span></span><span></span><span></span><span></span>
         </div>
       </div>
-      <p class="train-caption">Rumbo a la Sala Común de Slytherin…</p>
+      <p class="train-caption">Llegando a Hogwarts · Sala Común de Slytherin…</p>
     </div>
   </section>
 
-  <!-- ==================== TABLERO PRINCIPAL SLYTHERIN ==================== -->
+  <!-- ==================== TABLERO PRINCIPAL SLYTHERIN & HOGWARTS ==================== -->
   <div id="calendar-app" class="calendar-app is-hidden">
     <header class="hero">
-      <div class="house-crest">🐍 SLYTHERIN · ANDÉN 9 ¾ · DICIEMBRE</div>
       <p class="hero-for">PARA</p>
       <h1 id="recipient-name" class="recipient-name">Porotita</h1>
       <p id="hero-message" class="hero-message">
@@ -87,7 +100,7 @@
     </main>
 
     <footer class="footer">
-      <p>✦ Ceremonia de Adviento · Slytherin &amp; Hogwarts ✦</p>
+      <p>🐍 Hogwarts · Estandartes de Slytherin · Diciembre ✦</p>
     </footer>
   </div>
 

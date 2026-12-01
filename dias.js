@@ -1,19 +1,18 @@
 // ============================================================
-// ARCHIVO DE CONTENIDO DEL CALENDARIO DE ADVIENTO (ANDÉN 9 ¾)
-// Personaliza nombres, textos y días aquí sin tocar lo demás.
+// ARCHIVO DE CONTENIDO DEL CALENDARIO DE ADVIENTO
 // ============================================================
 
 const CALENDAR_CONFIG = {
   year: 2026,
   month: 11, // 11 = Diciembre en JavaScript
   totalDays: 24,
-  recipientName: "Francisca",
-  signOff: "Con cariño, tu Potito favorito",
+  recipientName: "Porotita",
+  signOff: "Con cariño, tu mago favorito",
   introText:
     "Este diciembre, cada día tienes un pequeño hechizo y una sorpresa hasta Navidad. Abre una puerta por día… sin usar Giratiempos.",
   gateKicker: "KING'S CROSS · DICIEMBRE 2026",
   gateHeadline: "Un boleto mágico\nte espera al otro lado",
-  skipWelcomeGate: false // Pon en true si quieres ir directo al tablero sin pasar por el andén
+  skipWelcomeGate: false
 };
 
 const DAYS_CONTENT = {

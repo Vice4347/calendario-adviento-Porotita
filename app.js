@@ -1,9 +1,8 @@
-const STORAGE_KEY = "adviento_pareja_2026_opened";
+const STORAGE_KEY = "adviento_porotita_2026_v2_opened";
 
 const urlParams = new URLSearchParams(window.location.search);
 const isPreviewMode = urlParams.get("preview") === "true";
 
-// Orden visual dinámico tipo mosaico con los 24 días
 const VISUAL_DAY_ORDER = [
   7, 15, 1, 22, 10, 4, 24, 20, 13, 18, 9, 8,
   11, 2, 23, 5, 14, 19, 3, 12, 16, 6, 17, 21
@@ -27,6 +26,7 @@ function getOpenedDays() {
 }
 
 function saveOpenedDay(day) {
+  if (isPreviewMode) return;
   const opened = getOpenedDays();
   if (!opened.includes(day)) {
     opened.push(day);
@@ -94,18 +94,15 @@ function initPlatformSequence() {
     if (started) return;
     started = true;
 
-    // 1. Disuelve el muro de ladrillos del Andén 9 3/4
     gate.classList.add("is-crossing");
     stagePlatform.style.opacity = "0";
     stagePlatform.style.transform = "scale(1.06)";
 
-    // 2. Aparece el Expreso rumbo a Hogwarts / Slytherin
     setTimeout(() => {
       stagePlatform.classList.add("hidden");
       stageTrain.classList.remove("hidden");
     }, 450);
 
-    // 3. Da paso al tablero de puertas del calendario
     setTimeout(() => {
       gate.classList.add("is-fading");
       app.classList.remove("is-hidden");
@@ -259,7 +256,7 @@ function initParticles() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const sparks = Array.from({ length: 42 }, (_, i) => ({
+  const sparks = Array.from({ length: 45 }, (_, i) => ({
     x: Math.random() * width,
     y: Math.random() * height,
     r: Math.random() * 2 + 0.7,
