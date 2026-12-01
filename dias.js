@@ -8,7 +8,7 @@ const CALENDAR_CONFIG = {
   month: 11, // 11 = Diciembre en JavaScript
   totalDays: 24,
   recipientName: "Porotita",
-  signOff: "Con cariño, tu mago favorito",
+  signOff: "Con cariño, tu Potito favorito",
   introText:
     "Este diciembre, cada día tienes un pequeño hechizo y una sorpresa hasta Navidad. Abre una puerta por día… sin usar Giratiempos.",
   gateKicker: "KING'S CROSS · DICIEMBRE 2026",
