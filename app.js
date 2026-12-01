@@ -1,8 +1,22 @@
 const STORAGE_KEY = "adviento_pareja_2026_opened";
 
-// Modo vista previa para ti: abre index.html?preview=true para ver todos los días
 const urlParams = new URLSearchParams(window.location.search);
 const isPreviewMode = urlParams.get("preview") === "true";
+
+// Orden visual dinámico tipo mosaico con los 24 días
+const VISUAL_DAY_ORDER = [
+  7, 15, 1, 22, 10, 4, 24, 20, 13, 18, 9, 8,
+  11, 2, 23, 5, 14, 19, 3, 12, 16, 6, 17, 21
+];
+
+const TILE_LAYOUT_MAP = {
+  1: { span: "span-w2", tone: "tone-emerald" },
+  4: { span: "span-h2", tone: "tone-obsidian" },
+  7: { span: "span-w2", tone: "tone-silver" },
+  13: { span: "span-w2", tone: "tone-emerald" },
+  18: { span: "span-h2", tone: "tone-silver" },
+  24: { span: "day-24-tile", tone: "tone-emerald" }
+};
 
 function getOpenedDays() {
   try {
@@ -25,7 +39,7 @@ function isDayUnlocked(day) {
 
   const now = new Date();
   const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth(); // 11 = Diciembre
+  const currentMonth = now.getMonth();
   const currentDate = now.getDate();
 
   if (currentYear > CALENDAR_CONFIG.year) return true;
@@ -47,7 +61,60 @@ function showToast(text) {
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => {
     toast.classList.add("hidden");
-  }, 3000);
+  }, 2800);
+}
+
+function applyPersonalization() {
+  const name = CALENDAR_CONFIG.recipientName || "Porotita";
+  document.getElementById("ticket-passenger").textContent = name;
+  document.getElementById("recipient-name").textContent = name;
+  document.getElementById("hero-message").textContent = CALENDAR_CONFIG.introText || "";
+  document.getElementById("hero-signoff").textContent = CALENDAR_CONFIG.signOff || "";
+  document.getElementById("gate-kicker").textContent = CALENDAR_CONFIG.gateKicker || "KING'S CROSS · DICIEMBRE 2026";
+  document.getElementById("gate-headline").innerHTML = (
+    CALENDAR_CONFIG.gateHeadline || "Un boleto mágico<br>te espera al otro lado"
+  ).replace(/\n/g, "<br>");
+}
+
+function initPlatformSequence() {
+  const gate = document.getElementById("platform-gate");
+  const stagePlatform = document.getElementById("stage-platform");
+  const stageTrain = document.getElementById("stage-train");
+  const app = document.getElementById("calendar-app");
+  const btn = document.getElementById("cross-wall-btn");
+
+  if (CALENDAR_CONFIG.skipWelcomeGate || isPreviewMode) {
+    gate.classList.add("is-gone");
+    app.classList.remove("is-hidden");
+    return;
+  }
+
+  let started = false;
+  btn.addEventListener("click", () => {
+    if (started) return;
+    started = true;
+
+    // 1. Disuelve el muro de ladrillos del Andén 9 3/4
+    gate.classList.add("is-crossing");
+    stagePlatform.style.opacity = "0";
+    stagePlatform.style.transform = "scale(1.06)";
+
+    // 2. Aparece el Expreso rumbo a Hogwarts / Slytherin
+    setTimeout(() => {
+      stagePlatform.classList.add("hidden");
+      stageTrain.classList.remove("hidden");
+    }, 450);
+
+    // 3. Da paso al tablero de puertas del calendario
+    setTimeout(() => {
+      gate.classList.add("is-fading");
+      app.classList.remove("is-hidden");
+    }, 2150);
+
+    setTimeout(() => {
+      gate.classList.add("is-gone");
+    }, 2800);
+  });
 }
 
 function updateProgress() {
@@ -68,13 +135,13 @@ function updateProgress() {
 function openDayModal(day) {
   const data = DAYS_CONTENT[day] || {
     title: `Día ${day}`,
-    icon: "🎁",
+    icon: "🐍",
     image: null,
-    message: "Esta sorpresa se está terminando de preparar con cariño ❤️",
+    message: "Este hechizo se está terminando de preparar con cariño ✨",
     voucher: null
   };
 
-  document.getElementById("modal-tag").textContent = `Puerta #${day}`;
+  document.getElementById("modal-tag").textContent = `PUERTA #${day} · SLYTHERIN`;
   document.getElementById("modal-title").textContent = data.title;
   document.getElementById("modal-body").textContent = data.message;
 
@@ -119,47 +186,61 @@ function renderGrid() {
   const openedDays = getOpenedDays();
   grid.innerHTML = "";
 
-  for (let day = 1; day <= CALENDAR_CONFIG.totalDays; day++) {
+  const tones = ["tone-emerald", "tone-obsidian", "tone-silver"];
+
+  VISUAL_DAY_ORDER.forEach((day, idx) => {
     const unlocked = isDayUnlocked(day);
     const opened = openedDays.includes(day);
     const content = DAYS_CONTENT[day];
+    const layout = TILE_LAYOUT_MAP[day] || {};
+    const toneClass = layout.tone || tones[idx % tones.length];
 
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "day-card";
-    if (day === 24) card.classList.add("final-day");
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = `tile ${toneClass}`;
+    if (layout.span) tile.classList.add(layout.span);
 
     if (!unlocked) {
-      card.classList.add("locked");
+      tile.classList.add("locked");
     } else if (opened) {
-      card.classList.add("opened");
+      tile.classList.add("opened");
     } else {
-      card.classList.add("available");
+      tile.classList.add("available");
     }
 
-    const icon = !unlocked ? "🔒" : opened ? (content?.icon || "✨") : "🎁";
+    const symbol = !unlocked ? "🔒" : opened ? (content?.icon || "🐍") : "✦";
     const statusText = !unlocked
       ? `${day} de dic`
       : opened
       ? "Abierto"
       : "¡Abrir hoy!";
 
-    card.innerHTML = `
-      <span class="day-icon">${icon}</span>
-      <span class="day-number">${day}</span>
-      <span class="day-status">${statusText}</span>
-    `;
+    if (day === 24) {
+      tile.innerHTML = `
+        <span class="day-24-badge">EL GRAN DÍA</span>
+        <span class="tile-num">24</span>
+        <span class="tile-sub">${!unlocked ? "24 de dic" : opened ? "Abierto" : "¡Sorpresa final!"}</span>
+      `;
+    } else {
+      tile.innerHTML = `
+        <div class="tile-top">
+          <span>${symbol}</span>
+          <span>${statusText}</span>
+        </div>
+        <div class="tile-num">${day}</div>
+      `;
+    }
 
-    card.addEventListener("click", () => {
+    tile.addEventListener("click", () => {
       if (!unlocked) {
-        showToast(`¡Sin hacer trampa! Esta puerta se abre el ${day} de diciembre ✨`);
+        showToast(`Esta puerta se abre el ${day} de diciembre.`);
         return;
       }
       openDayModal(day);
     });
 
-    grid.appendChild(card);
-  }
+    grid.appendChild(tile);
+  });
 }
 
 document.getElementById("close-modal").addEventListener("click", () => {
@@ -172,17 +253,19 @@ document.getElementById("day-modal").addEventListener("click", (e) => {
   }
 });
 
-function initSnow() {
-  const canvas = document.getElementById("snow-canvas");
+function initParticles() {
+  const canvas = document.getElementById("particles-canvas");
   const ctx = canvas.getContext("2d");
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const flakes = Array.from({ length: 45 }, () => ({
+  const sparks = Array.from({ length: 42 }, (_, i) => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: Math.random() * 2.2 + 0.8,
-    speed: Math.random() * 0.6 + 0.25
+    r: Math.random() * 2 + 0.7,
+    speedY: Math.random() * 0.45 + 0.15,
+    speedX: (Math.random() - 0.5) * 0.25,
+    color: i % 3 === 0 ? "rgba(214, 178, 110, 0.55)" : "rgba(82, 214, 158, 0.42)"
   }));
 
   window.addEventListener("resize", () => {
@@ -192,23 +275,25 @@ function initSnow() {
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "rgba(255, 250, 240, 0.45)";
-    ctx.beginPath();
-    for (const f of flakes) {
-      ctx.moveTo(f.x, f.y);
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      f.y += f.speed;
-      if (f.y > height) {
-        f.y = -5;
-        f.x = Math.random() * width;
+    for (const s of sparks) {
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      s.y += s.speedY;
+      s.x += s.speedX;
+      if (s.y > height) {
+        s.y = -6;
+        s.x = Math.random() * width;
       }
     }
-    ctx.fill();
     requestAnimationFrame(draw);
   }
   draw();
 }
 
-initSnow();
+applyPersonalization();
+initPlatformSequence();
+initParticles();
 renderGrid();
 updateProgress();

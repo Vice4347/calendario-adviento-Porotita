@@ -1,13 +1,19 @@
 :root {
-  --bg-dark: #0f1724;
-  --bg-card: #182336;
-  --bg-card-open: #1f2e47;
-  --accent-gold: #e6b968;
-  --accent-warm: #d95d5d;
-  --text-main: #f7f3eb;
-  --text-muted: #b8c2d1;
-  --border-subtle: rgba(230, 185, 104, 0.25);
-  --shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  --emerald-deep: #071b14;
+  --emerald-mid: #0d3326;
+  --slytherin-green: #14533b;
+  --slytherin-bright: #248a62;
+  --obsidian: #090d0c;
+  --obsidian-card: #111916;
+  --silver: #d4dde0;
+  --silver-muted: #93a3a8;
+  --gold-antique: #d6b26e;
+  --crimson-express: #7c1d24;
+  --brick-dark: #231312;
+  --parchment: #f3efe6;
+  --border-slytherin: rgba(52, 168, 120, 0.32);
+  --border-silver: rgba(212, 221, 224, 0.24);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
 }
 
 * {
@@ -18,81 +24,432 @@
 
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background: radial-gradient(circle at top, #1b2942 0%, var(--bg-dark) 65%);
-  color: var(--text-main);
+  background: radial-gradient(circle at 50% 0%, #10382a 0%, var(--emerald-deep) 45%, var(--obsidian) 100%);
+  color: var(--parchment);
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
 }
 
-#snow-canvas {
+#particles-canvas {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
 }
 
+/* ==================== ANDÉN 9 ¾ + TREN ==================== */
+.platform-gate {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(circle at center, #2d1816 0%, #140c0b 55%, #071510 100%);
+  overflow: hidden;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.brick-wall-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(335deg, rgba(0,0,0,0.65) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0,0,0,0.65) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(0,0,0,0.65) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0,0,0,0.65) 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+  pointer-events: none;
+}
+
+.platform-gate.is-crossing .brick-wall-overlay {
+  animation: brickDissolve 0.9s forwards;
+}
+
+@keyframes brickDissolve {
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+    filter: blur(8px);
+  }
+}
+
+.platform-gate.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.platform-gate.is-gone {
+  display: none;
+}
+
+.gate-stage {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 460px;
+  width: 100%;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.gate-stage.hidden {
+  display: none;
+}
+
+/* Placa icónica Andén 9 3/4 */
+.platform-sign {
+  width: 122px;
+  height: 122px;
+  margin: 0 auto 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbf8f1, #e4dccb);
+  border: 5px solid #1e1e1e;
+  box-shadow: 0 0 0 3px var(--gold-antique), 0 16px 35px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #141414;
+}
+
+.sign-top {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.1rem;
+}
+
+.sign-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.sign-num small {
+  font-size: 1.45rem;
+  vertical-align: super;
+}
+
+.gate-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  margin-bottom: 0.55rem;
+}
+
+.gate-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5.5vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--parchment);
+  margin-bottom: 2rem;
+}
+
+/* Boleto interactivo del Expreso */
+.ticket-btn {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, #f3e6c8 0%, #dfc48c 100%);
+  color: #24150e;
+  border: 2px solid #7c1d24;
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(214, 178, 110, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: left;
+}
+
+.ticket-btn:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65), 0 0 32px rgba(214, 178, 110, 0.45);
+}
+
+.ticket-left {
+  flex: 1;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ticket-class {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #7c1d24;
+}
+
+.ticket-passenger {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #16110e;
+}
+
+.ticket-route {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4a3525;
+}
+
+.ticket-stub {
+  width: 84px;
+  background: #7c1d24;
+  color: #f8eed8;
+  border-left: 2px dashed rgba(248, 238, 216, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.ticket-arrow {
+  font-size: 1.15rem;
+}
+
+.gate-hint {
+  margin-top: 0.95rem;
+  font-size: 0.8rem;
+  color: var(--silver-muted);
+}
+
+/* ==================== ANIMACIÓN DEL TREN ==================== */
+.train-stage {
+  max-width: 560px;
+}
+
+.express-train {
+  position: relative;
+  width: 260px;
+  height: 92px;
+  margin: 0 auto 1.4rem;
+  animation: trainGlide 1.85s cubic-bezier(0.22, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes trainGlide {
+  0% {
+    transform: translateX(-140%) scale(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(0%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(155%) scale(1.04);
+    opacity: 0;
+  }
+}
+
+.locomotive-boiler {
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  width: 145px;
+  height: 46px;
+  background: linear-gradient(180deg, #9a242c 0%, #5c1218 100%);
+  border-radius: 6px 22px 22px 6px;
+  border: 1.5px solid var(--gold-antique);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boiler-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-antique);
+  background: #141414;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid var(--gold-antique);
+}
+
+.locomotive-cabin {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  width: 68px;
+  height: 64px;
+  background: linear-gradient(180deg, #881e25 0%, #4e0f14 100%);
+  border-radius: 8px 8px 0 0;
+  border: 1.5px solid var(--gold-antique);
+}
+
+.locomotive-cabin::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  height: 20px;
+  background: rgba(255, 224, 150, 0.85);
+  border-radius: 4px;
+  box-shadow: 0 0 14px rgba(255, 224, 150, 0.7);
+}
+
+.locomotive-chimney {
+  position: absolute;
+  right: 44px;
+  bottom: 62px;
+  width: 18px;
+  height: 22px;
+  background: #1a1a1a;
+  border-top: 3px solid var(--gold-antique);
+  border-radius: 2px;
+}
+
+.locomotive-front {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  width: 14px;
+  height: 34px;
+  background: #1b1b1b;
+  border-radius: 0 10px 10px 0;
+  border-right: 2px solid var(--gold-antique);
+}
+
+.train-wheels {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.train-wheels span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1c1c1c;
+  border: 2.5px solid var(--gold-antique);
+}
+
+.steam-cloud {
+  width: 180px;
+  height: 28px;
+  margin: 0 auto 0.4rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(243, 239, 230, 0.35) 0%, transparent 70%);
+  filter: blur(6px);
+  animation: steamFloat 1.6s ease-out infinite;
+}
+
+@keyframes steamFloat {
+  0% { transform: translateY(6px) scale(0.85); opacity: 0.2; }
+  50% { opacity: 0.7; }
+  100% { transform: translateY(-18px) scale(1.25); opacity: 0; }
+}
+
+.train-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--gold-antique);
+}
+
+/* ==================== CALENDARIO PRINCIPAL SLYTHERIN ==================== */
+.calendar-app.is-hidden {
+  display: none;
+}
+
 .hero {
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 3rem 1.25rem 2rem;
-  max-width: 720px;
+  padding: 2.75rem 1.25rem 1.75rem;
+  max-width: 680px;
   margin: 0 auto;
 }
 
-.badge {
+.house-crest {
   display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(230, 185, 104, 0.14);
-  border: 1px solid var(--border-subtle);
-  color: var(--accent-gold);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.9rem;
-}
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.5rem, 6vw, 3.8rem);
+  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.1;
-  margin-bottom: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-antique);
+  border: 1px solid rgba(214, 178, 110, 0.38);
+  background: rgba(13, 51, 38, 0.62);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
 }
 
-.subtitle {
-  color: var(--text-muted);
-  font-size: 1rem;
+.hero-for {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--silver-muted);
+  margin-bottom: 0.25rem;
+}
+
+.recipient-name {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+  font-weight: 700;
+  color: var(--parchment);
+  text-shadow: 0 4px 24px rgba(36, 138, 98, 0.38);
+  line-height: 1.1;
+  margin-bottom: 0.85rem;
+}
+
+.hero-message {
+  font-size: 0.98rem;
   line-height: 1.6;
+  color: var(--silver);
   max-width: 520px;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto 0.65rem;
+}
+
+.hero-signoff {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-antique);
+  margin-bottom: 1.5rem;
 }
 
 .progress-bar-container {
-  max-width: 460px;
+  max-width: 440px;
   margin: 0 auto;
-  background: rgba(24, 35, 54, 0.75);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 0.9rem 1.1rem;
+  background: rgba(17, 25, 22, 0.82);
+  border: 1px solid var(--border-slytherin);
+  border-radius: 14px;
+  padding: 0.8rem 1.05rem;
   backdrop-filter: blur(8px);
 }
 
 .progress-info {
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--silver-muted);
+  margin-bottom: 0.45rem;
 }
 
 .progress-track {
   width: 100%;
-  height: 8px;
+  height: 7px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   overflow: hidden;
@@ -101,116 +458,162 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent-warm), var(--accent-gold));
+  background: linear-gradient(90deg, var(--slytherin-bright), var(--gold-antique));
   border-radius: 999px;
   transition: width 0.5s ease;
 }
 
+/* ==================== GRILLA DINÁMICA TIPO BENTO ==================== */
 .container {
   position: relative;
   z-index: 1;
-  max-width: 1040px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 1rem 1.25rem 4rem;
+  padding: 0.75rem 1.25rem 4rem;
 }
 
-.calendar-grid {
+.bento-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 96px;
+  gap: 0.75rem;
+  grid-auto-flow: dense;
 }
 
-@media (min-width: 768px) {
-  .calendar-grid {
+@media (min-width: 640px) {
+  .bento-grid {
     grid-template-columns: repeat(6, 1fr);
-    gap: 1.15rem;
+    grid-auto-rows: 104px;
+    gap: 0.85rem;
   }
 }
 
-.day-card {
-  aspect-ratio: 1 / 1.08;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  padding: 1rem;
+.tile {
+  border-radius: 12px;
+  border: 1px solid var(--border-silver);
+  background: var(--obsidian-card);
+  padding: 0.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  text-align: center;
   cursor: pointer;
   position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-  user-select: none;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
-.day-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-gold);
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-antique);
 }
 
-.day-card.available {
-  background: linear-gradient(145deg, #243552, #19263c);
-  border: 1.5px solid var(--accent-gold);
-  box-shadow: 0 0 22px rgba(230, 185, 104, 0.22);
-  animation: pulseGlow 2.8s infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 18px rgba(230, 185, 104, 0.18); }
-  50% { box-shadow: 0 0 28px rgba(230, 185, 104, 0.42); }
-}
-
-.day-card.opened {
-  background: var(--bg-card-open);
-  border-color: rgba(230, 185, 104, 0.45);
-}
-
-.day-card.locked {
-  opacity: 0.62;
-  cursor: not-allowed;
-}
-
-.day-card.locked:hover {
-  transform: none;
-  border-color: var(--border-subtle);
-}
-
-.day-card.final-day {
+.tile.span-w2 {
   grid-column: span 2;
-  aspect-ratio: auto;
-  min-height: 155px;
-  background: linear-gradient(135deg, #3b1d2a 0%, #1d2b44 100%);
 }
 
-.day-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.35rem;
-  font-weight: 700;
-  color: var(--accent-gold);
-  line-height: 1;
+.tile.span-h2 {
+  grid-row: span 2;
 }
 
-.day-icon {
-  font-size: 1.35rem;
+.tile.day-24-tile {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(155deg, #1b4d3a 0%, #0c2219 65%, #19150c 100%);
+  border: 1.5px solid var(--gold-antique);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
-.day-status {
+.tile.tone-emerald {
+  background: linear-gradient(150deg, #123d2d 0%, #0b241b 100%);
+  border-color: rgba(52, 168, 120, 0.38);
+}
+
+.tile.tone-obsidian {
+  background: linear-gradient(150deg, #151e1b 0%, #0c1210 100%);
+}
+
+.tile.tone-silver {
+  background: linear-gradient(150deg, #1c2a25 0%, #101916 100%);
+  border-color: rgba(212, 221, 224, 0.32);
+}
+
+.tile.available {
+  border-color: var(--gold-antique);
+  box-shadow: 0 0 20px rgba(36, 138, 98, 0.35), 0 0 12px rgba(214, 178, 110, 0.2);
+  animation: slytherinPulse 2.8s infinite;
+}
+
+@keyframes slytherinPulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(36, 138, 98, 0.28); }
+  50% { box-shadow: 0 0 26px rgba(214, 178, 110, 0.38); }
+}
+
+.tile.opened {
+  background: linear-gradient(150deg, #184433 0%, #0e291f 100%);
+  border-color: rgba(214, 178, 110, 0.55);
+}
+
+.tile.locked {
+  opacity: 0.78;
+}
+
+.tile-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-size: 0.72rem;
+  color: var(--silver-muted);
+}
+
+.tile-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--parchment);
+}
+
+.tile.available .tile-num,
+.tile.day-24-tile .tile-num {
+  color: var(--gold-antique);
+}
+
+.day-24-tile .tile-num {
+  font-size: 3.1rem;
+  margin: 0.35rem 0;
+}
+
+.day-24-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  border: 1px solid rgba(214, 178, 110, 0.45);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.tile-sub {
+  font-size: 0.72rem;
+  color: var(--silver-muted);
+}
+
+.tile.available .tile-sub {
+  color: var(--gold-antique);
   font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
 }
 
-.day-card.available .day-status {
-  color: var(--accent-gold);
-}
-
+/* ==================== MODAL ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(7, 11, 19, 0.82);
+  background: rgba(4, 10, 8, 0.84);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -227,9 +630,9 @@ body {
 }
 
 .modal-card {
-  background: #182336;
-  border: 1px solid var(--accent-gold);
-  border-radius: 24px;
+  background: linear-gradient(170deg, #10261e 0%, #0b1411 100%);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: 20px;
   max-width: 520px;
   width: 100%;
   max-height: 88vh;
@@ -238,11 +641,11 @@ body {
   position: relative;
   box-shadow: var(--shadow);
   text-align: center;
-  animation: popIn 0.28s ease;
+  animation: popIn 0.25s ease;
 }
 
 @keyframes popIn {
-  from { transform: scale(0.93); opacity: 0; }
+  from { transform: scale(0.94); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
 
@@ -252,13 +655,12 @@ body {
   right: 1.15rem;
   background: rgba(255, 255, 255, 0.08);
   border: none;
-  color: var(--text-main);
+  color: var(--parchment);
   width: 34px;
   height: 34px;
   border-radius: 50%;
   font-size: 1.35rem;
   cursor: pointer;
-  line-height: 1;
 }
 
 .close-btn:hover {
@@ -266,29 +668,28 @@ body {
 }
 
 .modal-tag {
-  display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-gold);
-  margin-bottom: 0.5rem;
+  color: var(--gold-antique);
+  margin-bottom: 0.45rem;
 }
 
 .modal-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2rem;
+  color: var(--parchment);
   margin-bottom: 1.1rem;
-  color: var(--text-main);
 }
 
 .modal-media img {
   width: 100%;
   max-height: 320px;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 14px;
   margin-bottom: 1.15rem;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-slytherin);
 }
 
 .modal-media audio {
@@ -297,9 +698,9 @@ body {
 }
 
 .modal-body {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.7;
-  color: #eae4d8;
+  color: var(--parchment);
   white-space: pre-line;
   margin-bottom: 1.1rem;
 }
@@ -307,43 +708,48 @@ body {
 .modal-voucher {
   margin-top: 1rem;
   padding: 1.15rem;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(230, 185, 104, 0.16), rgba(217, 93, 93, 0.16));
-  border: 1.5px dashed var(--accent-gold);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(20, 83, 59, 0.55), rgba(214, 178, 110, 0.14));
+  border: 1.5px dashed var(--gold-antique);
 }
 
 .modal-voucher h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.45rem;
-  color: var(--accent-gold);
-  margin-bottom: 0.35rem;
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--gold-antique);
+  margin-bottom: 0.4rem;
 }
 
 .modal-voucher p {
   font-size: 0.92rem;
-  color: var(--text-main);
+  color: var(--parchment);
 }
 
+/* ==================== TOAST INFERIOR ==================== */
 .toast {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%);
-  background: #23324d;
-  color: var(--text-main);
-  border: 1px solid var(--accent-gold);
-  padding: 0.8rem 1.3rem;
+  background: #0e291f;
+  color: var(--parchment);
+  border: 1px solid var(--gold-antique);
+  padding: 0.7rem 1.35rem;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   box-shadow: var(--shadow);
   z-index: 60;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .toast.hidden {
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 12px);
+  transform: translate(-50%, 10px);
 }
 
 .footer {
@@ -351,6 +757,7 @@ body {
   z-index: 1;
   text-align: center;
   padding: 1.5rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  color: var(--silver-muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
 }
