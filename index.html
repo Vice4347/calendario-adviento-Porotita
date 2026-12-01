@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 Días Contigo ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header class="hero">
+    <span class="badge">Diciembre 2026</span>
+    <h1>24 Días Contigo</h1>
+    <p class="subtitle">Una pequeña sorpresa cada día hasta Navidad. Abre una puerta por día… sin hacer trampa.</p>
+    <div class="progress-bar-container">
+      <div class="progress-info">
+        <span id="progress-text">0 de 24 puertas abiertas</span>
+        <span id="today-label"></span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="calendar-grid" class="calendar-grid" aria-label="Calendario de Adviento">
+      <!-- Las 24 tarjetas se generan automáticamente desde app.js -->
+    </section>
+  </main>
+
+  <!-- Modal para ver el contenido del día -->
+  <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+      <div id="modal-tag" class="modal-tag">Día 1</div>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div id="modal-media" class="modal-media"></div>
+      <p id="modal-body" class="modal-body"></p>
+      <div id="modal-voucher" class="modal-voucher hidden"></div>
+      <div id="modal-extra" class="modal-extra"></div>
+    </div>
+  </div>
+
+  <!-- Toast de aviso cuando intenta abrir un día futuro -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>Hecho con cariño, un día a la vez ❤️</p>
+  </footer>
+
+  <script src="dias.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
