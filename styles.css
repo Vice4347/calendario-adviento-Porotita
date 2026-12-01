@@ -135,21 +135,21 @@ body {
 }
 
 .platform-insignia {
-  width: 156px;
-  height: 156px;
+  width: 164px;
+  height: 164px;
   border-radius: 50%;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 22px rgba(214, 178, 110, 0.28),
+    0 0 24px rgba(232, 170, 56, 0.25),
     0 16px 35px rgba(0, 0, 0, 0.72);
 }
 
 .insignia-svg {
-  width: 156px;
-  height: 156px;
+  width: 164px;
+  height: 164px;
   display: block;
 }
 
