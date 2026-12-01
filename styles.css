@@ -135,21 +135,22 @@ body {
 }
 
 .platform-insignia {
-  width: 164px;
-  height: 164px;
+  width: 160px;
+  height: 160px;
+  flex: 0 0 160px;
   border-radius: 50%;
   overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 0 24px rgba(232, 170, 56, 0.28),
-    0 16px 35px rgba(0, 0, 0, 0.72);
+  border: 3px solid var(--gold-antique);
+  box-shadow: 0 0 22px rgba(214, 178, 110, 0.28), 0 16px 35px rgba(0, 0, 0, 0.72);
+  background: #070707;
 }
 
-.insignia-svg {
-  width: 164px;
-  height: 164px;
+.platform-insignia img {
+  width: 160px;
+  height: 160px;
+  max-width: 160px;
+  max-height: 160px;
+  object-fit: cover;
   display: block;
 }
 
