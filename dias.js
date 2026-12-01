@@ -21,7 +21,7 @@ const DAYS_CONTENT = {
     icon: "🐍",
     image: "assets/dia1.jpg",
     message:
-      "Hoy empieza diciembre y quise traerte desde el Andén 9 ¾ hasta este rincón de Slytherin para acompañarte cada día hasta Navidad.\n\nQué lindo empezar este mes contigo ✨",
+      "Hoy empieza diciembre y este año quiero que sea nuestra mejor Navidad juntos. Quiero que disfrutemos tú, yo y la Aylin. Disfrutemos esta primera Navidad juntos y espero te gusten las sorpresas de los próximos días, te amo muchísimo mi porotita ✨",
     voucher: null
   },
   2: {
