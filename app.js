@@ -1,585 +1,570 @@
-// ============================================================================
-// Lógica principal del Calendario de Adviento — Porotita
-// ============================================================================
-(function () {
-  const STORAGE_OPENED_KEY = "porotita_adviento_opened_2026";
-  const STORAGE_ANSWERS_KEY = "porotita_adviento_answers_2026";
+const STORAGE_KEY = "adviento_porotita_2026_v2_opened";
+const ANSWERS_STORAGE_KEY = "adviento_porotita_2026_answers";
 
-  const gridEl = document.getElementById("calendarGrid");
-  const statusDateEl = document.getElementById("statusDate");
-  const statusOpenedEl = document.getElementById("statusOpened");
-  const modalBackdrop = document.getElementById("dayModal");
-  const modalCard = document.getElementById("modalCard");
-  const closeModalBtn = document.getElementById("closeModalBtn");
-  const modalDayBadge = document.getElementById("modalDayBadge");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalBody = document.getElementById("modalBody");
-  const toastEl = document.getElementById("toast");
+const urlParams = new URLSearchParams(window.location.search);
+const isPreviewMode = urlParams.get("preview") === "true";
 
-  function loadJson(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
-    }
+const VISUAL_DAY_ORDER = [
+  7, 15, 1, 22, 10, 4, 24, 20, 13, 18, 9, 8,
+  11, 2, 23, 5, 14, 19, 3, 12, 16, 6, 17, 21
+];
+
+const TILE_LAYOUT_MAP = {
+  1: { span: "span-w2", tone: "tone-emerald" },
+  4: { span: "span-h2", tone: "tone-obsidian" },
+  7: { span: "span-w2", tone: "tone-silver" },
+  13: { span: "span-w2", tone: "tone-emerald" },
+  18: { span: "span-h2", tone: "tone-silver" },
+  24: { span: "day-24-tile", tone: "tone-emerald" }
+};
+
+function getOpenedDays() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveOpenedDay(day) {
+  if (isPreviewMode) return;
+  const opened = getOpenedDays();
+  if (!opened.includes(day)) {
+    opened.push(day);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
+  }
+}
+
+function getSavedAnswers() {
+  try {
+    return JSON.parse(localStorage.getItem(ANSWERS_STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+async function recordGameAnswers(day, title, answersPayload) {
+  const all = getSavedAnswers();
+  all[`day_${day}`] = {
+    title,
+    timestamp: new Date().toISOString(),
+    answers: answersPayload
+  };
+  try {
+    localStorage.setItem(ANSWERS_STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Ignorar si localStorage no está disponible
   }
 
-  function saveJson(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {
-      // Ignorar si el navegador bloquea storage
-    }
-  }
+  const webhookUrl = (CALENDAR_CONFIG.responsesWebhookUrl || "").trim();
+  if (!webhookUrl) return;
 
-  let openedDays = loadJson(STORAGE_OPENED_KEY, []);
-  let savedAnswers = loadJson(STORAGE_ANSWERS_KEY, {});
-
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.remove("hidden");
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => {
-      toastEl.classList.add("hidden");
-    }, 3200);
-  }
-
-  function getTodayInfo() {
-    const now = new Date();
-    return {
-      year: now.getFullYear(),
-      month: now.getMonth(), // 11 = diciembre
-      day: now.getDate(),
-      formatted: now.toLocaleDateString("es-CL", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+  try {
+    await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        day,
+        title,
+        timestamp: new Date().toISOString(),
+        answers: answersPayload
       })
-    };
-  }
-
-  function isDayUnlocked(dayNumber, today) {
-    if (CALENDARIO_CONFIG.previewAllDays) return true;
-    if (today.year > CALENDARIO_CONFIG.year) return true;
-    if (today.year < CALENDARIO_CONFIG.year) return false;
-    if (today.month > CALENDARIO_CONFIG.month) return true;
-    if (today.month < CALENDARIO_CONFIG.month) return false;
-    return today.day >= dayNumber;
-  }
-
-  async function submitResponses(dayNumber, label, payload) {
-    savedAnswers[`day_${dayNumber}`] = {
-      label,
-      timestamp: new Date().toISOString(),
-      answers: payload
-    };
-    saveJson(STORAGE_ANSWERS_KEY, savedAnswers);
-
-    const url = (CALENDARIO_CONFIG.responsesWebhookUrl || "").trim();
-    if (!url) return;
-
-    try {
-      await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          day: dayNumber,
-          title: label,
-          timestamp: new Date().toISOString(),
-          answers: payload
-        })
-      });
-    } catch (err) {
-      console.warn("No se pudo enviar al webhook externo:", err);
-    }
-  }
-
-  function updateStatusBar(today) {
-    statusDateEl.textContent = `Hoy: ${today.formatted}`;
-    statusOpenedEl.textContent = `${openedDays.length} / ${DIAS_ADVIENTO.length} abiertas`;
-  }
-
-  function renderGrid() {
-    const today = getTodayInfo();
-    updateStatusBar(today);
-    gridEl.innerHTML = "";
-
-    DIAS_ADVIENTO.forEach((item) => {
-      const unlocked = isDayUnlocked(item.day, today);
-      const isOpened = openedDays.includes(item.day);
-      const isToday =
-        today.year === CALENDARIO_CONFIG.year &&
-        today.month === CALENDARIO_CONFIG.month &&
-        today.day === item.day;
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = [
-        "door-card",
-        unlocked ? "unlocked" : "locked",
-        isOpened ? "opened" : "",
-        isToday ? "today" : ""
-      ]
-        .filter(Boolean)
-        .join(" ");
-
-      let icon = "🔒";
-      let statusText = `${item.day} dic`;
-      if (unlocked && isOpened) {
-        icon = "✨";
-        statusText = "Abierta";
-      } else if (unlocked && isToday) {
-        icon = "🐍";
-        statusText = "¡Hoy!";
-      } else if (unlocked) {
-        icon = "🎁";
-        statusText = "Disponible";
-      }
-
-      btn.innerHTML = `
-        <span class="door-icon" aria-hidden="true">${icon}</span>
-        <span class="door-number">${item.day}</span>
-        <span class="door-status">${statusText}</span>
-      `;
-
-      btn.addEventListener("click", () => {
-        if (!unlocked) {
-          showToast(`Aún no llega el ${item.day} de diciembre ✨`);
-          return;
-        }
-        if (!openedDays.includes(item.day)) {
-          openedDays.push(item.day);
-          saveJson(STORAGE_OPENED_KEY, openedDays);
-          renderGrid();
-        }
-        openDayModal(item);
-      });
-
-      gridEl.appendChild(btn);
     });
+  } catch (err) {
+    console.warn("No se pudo enviar al webhook:", err);
+  }
+}
+
+function isDayUnlocked(day) {
+  if (isPreviewMode) return true;
+
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth();
+  const currentDate = now.getDate();
+
+  if (currentYear > CALENDAR_CONFIG.year) return true;
+  if (currentYear === CALENDAR_CONFIG.year && currentMonth > CALENDAR_CONFIG.month) return true;
+  if (
+    currentYear === CALENDAR_CONFIG.year &&
+    currentMonth === CALENDAR_CONFIG.month &&
+    currentDate >= day
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function showToast(text) {
+  const toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.remove("hidden");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 2800);
+}
+
+function applyPersonalization() {
+  const name = CALENDAR_CONFIG.recipientName || "Porotita";
+  document.getElementById("ticket-passenger").textContent = name;
+  document.getElementById("recipient-name").textContent = name;
+  document.getElementById("hero-message").textContent = CALENDAR_CONFIG.introText || "";
+  document.getElementById("hero-signoff").textContent = CALENDAR_CONFIG.signOff || "";
+  document.getElementById("gate-kicker").textContent = CALENDAR_CONFIG.gateKicker || "KING'S CROSS · DICIEMBRE 2026";
+  document.getElementById("gate-headline").innerHTML = (
+    CALENDAR_CONFIG.gateHeadline || "Un boleto mágico<br>te espera al otro lado"
+  ).replace(/\n/g, "<br>");
+}
+
+function initPlatformSequence() {
+  const gate = document.getElementById("platform-gate");
+  const stagePlatform = document.getElementById("stage-platform");
+  const stageTrain = document.getElementById("stage-train");
+  const app = document.getElementById("calendar-app");
+  const btn = document.getElementById("cross-wall-btn");
+
+  if (CALENDAR_CONFIG.skipWelcomeGate || isPreviewMode) {
+    gate.classList.add("is-gone");
+    app.classList.remove("is-hidden");
+    return;
   }
 
-  function openDayModal(item) {
-    modalDayBadge.textContent = `DÍA ${item.day}`;
-    modalTitle.textContent = item.title.replace(/^Día\s+\d+\s*·\s*/i, "");
-    modalCard.classList.toggle("romantic-hearts", Boolean(item.romanticTheme));
-    modalBody.innerHTML = "";
+  let started = false;
+  btn.addEventListener("click", () => {
+    if (started) return;
+    started = true;
 
-    if (item.romanticTheme) {
-      const hearts = document.createElement("div");
-      hearts.className = "hearts-ribbon";
-      hearts.textContent = "💗 ✨ 💖 ✨ 💗";
-      modalBody.appendChild(hearts);
-    }
+    gate.classList.add("is-crossing");
+    stagePlatform.style.opacity = "0";
+    stagePlatform.style.transform = "scale(1.06)";
 
-    switch (item.type) {
-      case "voucher":
-        renderVoucher(item);
-        break;
-      case "doubleVoucher":
-        renderDoubleVoucher(item);
-        break;
-      case "giftcard":
-        renderGiftCard(item);
-        break;
-      case "vipPass":
-        renderVipPass(item);
-        break;
-      case "specialCard":
-        renderSpecialCard(item);
-        break;
-      case "song":
-        renderSong(item);
-        break;
-      case "video":
-        renderVideo(item);
-        break;
-      case "treasureHunt":
-        renderTreasureHunt(item);
-        break;
-      case "quickDuel":
-        renderChoiceGame(item, item.rounds, "Duelo relámpago");
-        break;
-      case "wouldYouRather":
-        renderChoiceGame(item, item.questions, "¿Qué preferirías?");
-        break;
-      case "puzzleTrivia":
-        renderPuzzleTrivia(item);
-        break;
-      case "timeline":
-        renderTimeline(item);
-        break;
-      case "memory":
-      default:
-        renderMemory(item);
-        break;
-    }
+    setTimeout(() => {
+      stagePlatform.classList.add("hidden");
+      stageTrain.classList.remove("hidden");
+    }, 450);
 
-    modalBackdrop.classList.remove("hidden");
-  }
+    setTimeout(() => {
+      gate.classList.add("is-fading");
+      app.classList.remove("is-hidden");
+    }, 2150);
 
-  function closeModal() {
-    modalBackdrop.classList.add("hidden");
-    const audios = modalBody.querySelectorAll("audio, video");
-    audios.forEach((el) => el.pause());
-  }
+    setTimeout(() => {
+      gate.classList.add("is-gone");
+    }, 2800);
+  });
+}
 
-  function appendImage(imageSrc, caption) {
-    if (!imageSrc) return;
-    const figure = document.createElement("figure");
-    figure.className = "media-frame";
-    figure.innerHTML = `
-      <img src="${imageSrc}" alt="${caption || "Recuerdo"}" loading="lazy" />
-      ${caption ? `<figcaption class="media-caption">${caption}</figcaption>` : ""}
-    `;
-    modalBody.appendChild(figure);
-  }
+function updateProgress() {
+  const opened = getOpenedDays();
+  const count = opened.length;
+  const pct = Math.round((count / CALENDAR_CONFIG.totalDays) * 100);
 
-  function appendBodyText(text) {
-    if (!text) return;
-    const p = document.createElement("p");
-    p.className = "story-text";
-    p.textContent = text;
-    modalBody.appendChild(p);
-  }
+  document.getElementById("progress-text").textContent = `${count} de ${CALENDAR_CONFIG.totalDays} puertas abiertas`;
+  document.getElementById("progress-fill").style.width = `${pct}%`;
 
-  function renderMemory(item) {
-    appendImage(item.image, item.caption);
-    appendBodyText(item.body);
-  }
+  const now = new Date();
+  const options = { day: "numeric", month: "long" };
+  document.getElementById("today-label").textContent = isPreviewMode
+    ? "Modo Vista Previa"
+    : `Hoy: ${now.toLocaleDateString("es-CL", options)}`;
+}
 
-  function renderVoucher(item) {
-    appendImage(item.image, item.caption);
-    const box = document.createElement("div");
-    box.className = "voucher-box";
-    box.innerHTML = `
-      <span class="voucher-label">${item.voucherLabel || "VALE CANJEABLE"}</span>
-      <h3 class="voucher-title">${item.voucherTitle}</h3>
-      <p class="voucher-subtitle">${item.voucherSubtitle || ""}</p>
-      ${item.voucherNote ? `<p class="voucher-note">${item.voucherNote}</p>` : ""}
-    `;
-    modalBody.appendChild(box);
-    appendBodyText(item.body);
-  }
+function renderChoiceRounds(container, day, title, rounds) {
+  const saved = getSavedAnswers()[`day_${day}`]?.answers || [];
+  let idx = 0;
+  const picks = [...saved];
 
-  function renderDoubleVoucher(item) {
-    const stack = document.createElement("div");
-    stack.className = "double-voucher-stack";
-    (item.tickets || []).forEach((t, idx) => {
-      const box = document.createElement("div");
-      box.className = "voucher-box";
+  const box = document.createElement("div");
+  box.className = "mini-game-box";
+  container.appendChild(box);
+
+  function draw() {
+    if (idx >= rounds.length) {
       box.innerHTML = `
-        <span class="voucher-label">${item.voucherLabel || "INVITACIÓN"} #${idx + 1}</span>
-        <h3 class="voucher-title">${t.title}</h3>
-        <p class="voucher-subtitle">${t.subtitle || ""}</p>
-      `;
-      stack.appendChild(box);
-    });
-    modalBody.appendChild(stack);
-    appendBodyText(item.body);
-  }
-
-  function renderGiftCard(item) {
-    const card = document.createElement("div");
-    card.className = "giftcard-box";
-    card.innerHTML = `
-      <span class="giftcard-label">${item.cardLabel || "GIFT CARD"}</span>
-      <h3 class="giftcard-title">${item.cardTitle}</h3>
-      ${item.cardSubtitle ? `<p class="giftcard-sub">${item.cardSubtitle}</p>` : ""}
-    `;
-    modalBody.appendChild(card);
-    appendBodyText(item.body);
-  }
-
-  function renderVipPass(item) {
-    const pass = document.createElement("div");
-    pass.className = "vip-pass-box";
-    pass.innerHTML = `
-      <span class="vip-badge">${item.passBadge || "PASE VIP"}</span>
-      <h3 class="vip-title">${item.passTitle}</h3>
-      <p class="voucher-subtitle">${item.passSubtitle || ""}</p>
-    `;
-    modalBody.appendChild(pass);
-    appendBodyText(item.body);
-  }
-
-  function renderSpecialCard(item) {
-    const box = document.createElement("div");
-    box.className = `special-card-box ${item.cardTheme || ""}`;
-    box.innerHTML = `
-      <span class="special-badge">${item.cardBadge || "VALE ESPECIAL"}</span>
-      <h3 class="voucher-title">${item.cardTitle}</h3>
-      <p class="voucher-subtitle">${item.cardSubtitle || ""}</p>
-    `;
-    modalBody.appendChild(box);
-    appendBodyText(item.body);
-  }
-
-  function renderSong(item) {
-    appendImage(item.image, `${item.songTitle} — ${item.artist}`);
-    const box = document.createElement("div");
-    box.className = "song-box";
-    box.innerHTML = `
-      <h3 class="song-title">${item.songTitle}</h3>
-      <p class="song-artist">${item.artist}</p>
-      ${item.audio ? `<audio controls preload="metadata" src="${item.audio}"></audio>` : ""}
-      ${
-        item.spotifyUrl
-          ? `<div><a class="btn-primary" href="${item.spotifyUrl}" target="_blank" rel="noopener noreferrer">Abrir en Spotify 🎵</a></div>`
-          : ""
-      }
-    `;
-    modalBody.appendChild(box);
-    appendBodyText(item.body);
-  }
-
-  function renderVideo(item) {
-    if (item.videoUrl) {
-      const wrap = document.createElement("div");
-      wrap.className = "media-frame";
-      wrap.innerHTML = `<video controls playsinline style="width:100%;display:block;" src="${item.videoUrl}"></video>`;
-      modalBody.appendChild(wrap);
-    } else {
-      const box = document.createElement("div");
-      box.className = "voucher-box";
-      box.innerHTML = `
-        <span class="voucher-label">VIDEO PENDIENTE</span>
-        <p class="voucher-subtitle">${item.placeholderText || "Video especial en camino."}</p>
-      `;
-      modalBody.appendChild(box);
-    }
-    appendBodyText(item.body);
-  }
-
-  function renderTreasureHunt(item) {
-    const box = document.createElement("div");
-    box.className = "treasure-box";
-    box.innerHTML = `
-      <span class="voucher-label">BÚSQUEDA DEL TESORO</span>
-      <h3 class="voucher-title">${item.clueTitle || "Primera pista"}</h3>
-      <p class="voucher-subtitle">${item.clueText}</p>
-      ${item.hidingSpotHint ? `<span class="treasure-hint-pill">📍 ${item.hidingSpotHint}</span>` : ""}
-    `;
-    modalBody.appendChild(box);
-    appendBodyText(item.body);
-  }
-
-  function renderChoiceGame(item, roundsList, gameLabel) {
-    if (item.intro || item.body) {
-      appendBodyText(item.intro || item.body);
-    }
-
-    const existing = savedAnswers[`day_${item.day}`]?.answers || [];
-    let currentIdx = existing.length < roundsList.length ? existing.length : 0;
-    const answers = [...existing];
-
-    const panel = document.createElement("div");
-    panel.className = "game-panel";
-    modalBody.appendChild(panel);
-
-    function drawStep() {
-      if (answers.length >= roundsList.length && currentIdx >= roundsList.length) {
-        panel.innerHTML = `
-          <div class="game-progress">¡COMPLETADO!</div>
-          <p class="game-question">Tus elecciones quedaron guardadas 💚</p>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1rem;font-size:0.9rem;">
-            ${answers
-              .map(
-                (a, i) =>
-                  `<li style="padding:0.5rem 0.75rem;background:rgba(255,255,255,0.04);border-radius:10px;">
-                    <strong>${i + 1}.</strong> ${a.question}<br/>
-                    <span style="color:var(--gold-light);">→ ${a.chosen}</span>
-                  </li>`
-              )
-              .join("")}
-          </ul>
-          <button type="button" class="btn-secondary" id="replayGameBtn">Volver a responder</button>
-        `;
-        panel.querySelector("#replayGameBtn").addEventListener("click", () => {
-          answers.length = 0;
-          currentIdx = 0;
-          drawStep();
-        });
-        return;
-      }
-
-      const round = roundsList[currentIdx];
-      panel.innerHTML = `
-        <div class="game-progress">RONDA ${currentIdx + 1} DE ${roundsList.length}</div>
-        <p class="game-question">${round.question}</p>
-        <div class="choice-grid two-cols">
-          <button type="button" class="choice-btn" data-opt="A">${round.optionA}</button>
-          <button type="button" class="choice-btn" data-opt="B">${round.optionB}</button>
-        </div>
-      `;
-
-      panel.querySelectorAll(".choice-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const chosen = btn.dataset.opt === "A" ? round.optionA : round.optionB;
-          answers[currentIdx] = { question: round.question, chosen };
-          currentIdx += 1;
-          if (currentIdx >= roundsList.length) {
-            submitResponses(item.day, gameLabel, answers);
-          }
-          drawStep();
-        });
-      });
-    }
-
-    if (answers.length >= roundsList.length) {
-      currentIdx = roundsList.length;
-    }
-    drawStep();
-  }
-
-  function renderPuzzleTrivia(item) {
-    const questions = item.questions || [];
-    let solvedCount = savedAnswers[`day_${item.day}`]?.solved ? questions.length : 0;
-
-    const panel = document.createElement("div");
-    panel.className = "game-panel";
-    modalBody.appendChild(panel);
-
-    const positions = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
-
-    function drawPuzzle() {
-      const tilesHtml = [0, 1, 2, 3]
-        .map((idx) => {
-          const unlocked = idx < solvedCount;
-          return `<div class="puzzle-tile ${unlocked ? "" : "locked-tile"}"
-            style="${
-              unlocked
-                ? `background-image:url('${item.revealImage}');background-position:${positions[idx]};`
-                : ""
-            }">
-            ${unlocked ? "" : `?`}
-          </div>`;
-        })
-        .join("");
-
-      if (solvedCount >= questions.length) {
-        panel.innerHTML = `
-          <div class="game-progress">¡ROMPECABEZAS COMPLETADO!</div>
-          <div class="puzzle-grid">${tilesHtml}</div>
-          <p class="story-text" style="text-align:center;">${item.revealMessage || "¡Lo lograste!"}</p>
-        `;
-        return;
-      }
-
-      const q = questions[solvedCount];
-      panel.innerHTML = `
-        <div class="game-progress">PIEZA ${solvedCount + 1} DE ${questions.length}</div>
-        <div class="puzzle-grid">${tilesHtml}</div>
-        <p class="game-question">${q.question}</p>
-        <div class="choice-grid">
-          ${q.options
+        <div class="mini-game-step">¡COMPLETADO!</div>
+        <p class="mini-game-q">Tus respuestas quedaron guardadas 💚</p>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;text-align:left;font-size:0.86rem;">
+          ${picks
             .map(
-              (opt, idx) =>
-                `<button type="button" class="choice-btn" data-idx="${idx}">${opt}</button>`
+              (p, i) =>
+                `<div style="padding:0.45rem 0.65rem;background:rgba(255,255,255,0.04);border-radius:8px;">
+                  <strong>${i + 1}.</strong> ${p.question}<br/>
+                  <span style="color:var(--gold-antique);">→ ${p.chosen}</span>
+                </div>`
             )
             .join("")}
         </div>
+        <button type="button" class="action-mini-btn" id="retryRoundsBtn">Jugar de nuevo</button>
       `;
-
-      panel.querySelectorAll(".choice-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const picked = Number(btn.dataset.idx);
-          if (picked === q.correctIndex) {
-            solvedCount += 1;
-            if (solvedCount >= questions.length) {
-              savedAnswers[`day_${item.day}`] = {
-                solved: true,
-                timestamp: new Date().toISOString()
-              };
-              saveJson(STORAGE_ANSWERS_KEY, savedAnswers);
-              submitResponses(item.day, "Trivia Rompecabezas", { completed: true });
-            }
-            drawPuzzle();
-          } else {
-            showToast("Casi… ¡intenta con otra opción! 🐍");
-          }
-        });
+      box.querySelector("#retryRoundsBtn").addEventListener("click", () => {
+        idx = 0;
+        picks.length = 0;
+        draw();
       });
+      return;
     }
 
-    drawPuzzle();
+    const r = rounds[idx];
+    box.innerHTML = `
+      <div class="mini-game-step">RONDA ${idx + 1} DE ${rounds.length}</div>
+      <p class="mini-game-q">${r.question}</p>
+      <div class="mini-game-options two-cols">
+        <button type="button" class="mini-option-btn" data-c="A">${r.optionA}</button>
+        <button type="button" class="mini-option-btn" data-c="B">${r.optionB}</button>
+      </div>
+    `;
+
+    box.querySelectorAll(".mini-option-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const chosen = b.dataset.c === "A" ? r.optionA : r.optionB;
+        picks[idx] = { question: r.question, chosen };
+        idx += 1;
+        if (idx >= rounds.length) {
+          recordGameAnswers(day, title, picks);
+        }
+        draw();
+      });
+    });
   }
 
-  function renderTimeline(item) {
-    const phases = item.phases || [];
-    if (!phases.length) return;
-    let phaseIdx = 0;
+  draw();
+}
 
-    const wrap = document.createElement("div");
-    wrap.className = "game-panel";
-    modalBody.appendChild(wrap);
+function renderPuzzleGame(container, day, data) {
+  const questions = data.questions || [];
+  let solved = getSavedAnswers()[`day_${day}`]?.answers?.completed ? questions.length : 0;
 
-    function drawPhase() {
-      const p = phases[phaseIdx];
-      const tabsHtml = phases
-        .map(
-          (ph, i) =>
-            `<button type="button" class="timeline-tab ${i === phaseIdx ? "active" : ""}" data-i="${i}">${ph.label}</button>`
-        )
-        .join("");
+  const box = document.createElement("div");
+  box.className = "mini-game-box";
+  container.appendChild(box);
 
-      const imgsHtml = (p.images || [])
-        .map((src) => `<img src="${src}" alt="${p.label}" loading="lazy" />`)
-        .join("");
+  const positions = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
 
-      wrap.innerHTML = `
-        <div class="timeline-tabs">${tabsHtml}</div>
-        <div class="timeline-gallery">${imgsHtml}</div>
-        <p class="story-text" style="margin-top:0.85rem;">${p.text}</p>
-        <div class="timeline-nav">
-          <button type="button" class="btn-secondary" id="prevPhaseBtn" ${
-            phaseIdx === 0 ? "disabled style='opacity:0.4;cursor:default;'" : ""
-          }>← Anterior</button>
-          <span style="font-size:0.82rem;color:var(--text-muted);">${phaseIdx + 1} / ${phases.length}</span>
-          <button type="button" class="btn-primary" id="nextPhaseBtn">
-            ${phaseIdx < phases.length - 1 ? "Siguiente →" : "Cerrar recuerdo ✨"}
-          </button>
-        </div>
+  function draw() {
+    const unlockedCells = Math.min(4, Math.floor((solved / Math.max(1, questions.length)) * 4));
+    const gridHtml = [0, 1, 2, 3]
+      .map((i) => {
+        const isOpen = solved >= questions.length || i < unlockedCells;
+        return `<div class="puzzle-cell ${isOpen ? "" : "hidden-cell"}" style="${
+          isOpen
+            ? `background-image:url('${data.revealImage}');background-position:${positions[i]};`
+            : ""
+        }">${isOpen ? "" : "?"}</div>`;
+      })
+      .join("");
+
+    if (solved >= questions.length) {
+      box.innerHTML = `
+        <div class="mini-game-step">¡ROMPECABEZAS COMPLETADO!</div>
+        <div class="puzzle-board">${gridHtml}</div>
+        <p class="mini-game-q">${data.revealMessage || "¡Lo lograste!"}</p>
       `;
+      return;
+    }
 
-      wrap.querySelectorAll(".timeline-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          phaseIdx = Number(tab.dataset.i);
-          drawPhase();
-        });
-      });
+    const q = questions[solved];
+    box.innerHTML = `
+      <div class="mini-game-step">PREGUNTA ${solved + 1} DE ${questions.length}</div>
+      <div class="puzzle-board">${gridHtml}</div>
+      <p class="mini-game-q">${q.question}</p>
+      <div class="mini-game-options">
+        ${q.options
+          .map((opt, i) => `<button type="button" class="mini-option-btn" data-i="${i}">${opt}</button>`)
+          .join("")}
+      </div>
+    `;
 
-      const prevBtn = wrap.querySelector("#prevPhaseBtn");
-      if (prevBtn && phaseIdx > 0) {
-        prevBtn.addEventListener("click", () => {
-          phaseIdx -= 1;
-          drawPhase();
-        });
-      }
-
-      wrap.querySelector("#nextPhaseBtn").addEventListener("click", () => {
-        if (phaseIdx < phases.length - 1) {
-          phaseIdx += 1;
-          drawPhase();
+    box.querySelectorAll(".mini-option-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (Number(b.dataset.i) === q.correctIndex) {
+          solved += 1;
+          if (solved >= questions.length) {
+            recordGameAnswers(day, data.title, { completed: true });
+          }
+          draw();
         } else {
-          closeModal();
+          showToast("Casi… ¡prueba otra opción! 🐍");
         }
       });
-    }
-
-    drawPhase();
+    });
   }
 
-  closeModalBtn.addEventListener("click", closeModal);
-  modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) closeModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modalBackdrop.classList.contains("hidden")) {
-      closeModal();
+  draw();
+}
+
+function renderTimelineGame(container, data) {
+  const phases = data.phases || [];
+  if (!phases.length) return;
+  let pIdx = 0;
+
+  const box = document.createElement("div");
+  box.className = "mini-game-box";
+  container.appendChild(box);
+
+  function draw() {
+    const ph = phases[pIdx];
+    box.innerHTML = `
+      <div class="timeline-phase-tabs">
+        ${phases
+          .map(
+            (item, i) =>
+              `<button type="button" class="timeline-phase-btn ${i === pIdx ? "active" : ""}" data-i="${i}">${item.label}</button>`
+          )
+          .join("")}
+      </div>
+      <div class="timeline-photos-grid">
+        ${(ph.images || []).map((src) => `<img src="${src}" alt="${ph.label}" loading="lazy" />`).join("")}
+      </div>
+      <p style="text-align:left;font-size:0.94rem;line-height:1.65;color:var(--parchment);white-space:pre-line;">${ph.text}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.85rem;">
+        <button type="button" class="action-mini-btn" id="tlPrev" ${pIdx === 0 ? "disabled style='opacity:0.4;'" : ""}>← Anterior</button>
+        <span style="font-size:0.78rem;color:var(--silver-muted);">${pIdx + 1} / ${phases.length}</span>
+        <button type="button" class="action-mini-btn" id="tlNext">${pIdx < phases.length - 1 ? "Siguiente →" : "Listo ✨"}</button>
+      </div>
+    `;
+
+    box.querySelectorAll(".timeline-phase-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pIdx = Number(btn.dataset.i);
+        draw();
+      });
+    });
+
+    const prev = box.querySelector("#tlPrev");
+    if (prev && pIdx > 0) {
+      prev.addEventListener("click", () => {
+        pIdx -= 1;
+        draw();
+      });
     }
+
+    box.querySelector("#tlNext").addEventListener("click", () => {
+      if (pIdx < phases.length - 1) {
+        pIdx += 1;
+        draw();
+      } else {
+        document.getElementById("day-modal").classList.add("hidden");
+      }
+    });
+  }
+
+  draw();
+}
+
+function openDayModal(day) {
+  const data = DAYS_CONTENT[day] || {
+    title: `Día ${day}`,
+    icon: "🐍",
+    image: null,
+    message: "Este hechizo se está terminando de preparar con cariño ✨",
+    voucher: null
+  };
+
+  const modalCard = document.querySelector("#day-modal .modal-card");
+  modalCard.classList.toggle("romantic-card", Boolean(data.romantic));
+
+  document.getElementById("modal-tag").textContent = `PUERTA #${day} · SLYTHERIN`;
+  document.getElementById("modal-title").textContent = data.title;
+  document.getElementById("modal-body").textContent = data.message || "";
+
+  const mediaContainer = document.getElementById("modal-media");
+  mediaContainer.innerHTML = "";
+
+  if (data.romantic) {
+    const hearts = document.createElement("div");
+    hearts.className = "romantic-hearts-banner";
+    hearts.textContent = "💗 ✨ 💖 ✨ 💗";
+    mediaContainer.appendChild(hearts);
+  }
+
+  if (data.image) {
+    const img = document.createElement("img");
+    img.src = data.image;
+    img.alt = data.title;
+    mediaContainer.appendChild(img);
+  }
+
+  if (data.audio) {
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.src = data.audio;
+    mediaContainer.appendChild(audio);
+  }
+
+  if (data.gameType === "video" || Object.prototype.hasOwnProperty.call(data, "videoUrl")) {
+    if (data.videoUrl) {
+      const vid = document.createElement("video");
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.style.width = "100%";
+      vid.style.borderRadius = "14px";
+      vid.style.marginBottom = "1rem";
+      vid.src = data.videoUrl;
+      mediaContainer.appendChild(vid);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "video-placeholder-box";
+      ph.textContent = data.placeholderText || "Video especial pendiente por subir.";
+      mediaContainer.appendChild(ph);
+    }
+  }
+
+  if (data.specialBadge) {
+    const badge = document.createElement("div");
+    badge.className = `special-badge-card ${data.specialBadge.styleClass || "vip-card"}`;
+    badge.innerHTML = `
+      <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.15em;margin-bottom:0.4rem;opacity:0.9;">${data.specialBadge.label || "VALE ESPECIAL"}</div>
+      <h3>${data.specialBadge.title || ""}</h3>
+      <p style="font-size:0.88rem;">${data.specialBadge.subtitle || ""}</p>
+    `;
+    mediaContainer.appendChild(badge);
+  }
+
+  if (data.gameType === "quickDuel") {
+    renderChoiceRounds(mediaContainer, day, data.title, data.rounds || []);
+  } else if (data.gameType === "wouldYouRather") {
+    renderChoiceRounds(mediaContainer, day, data.title, data.questions || []);
+  } else if (data.gameType === "puzzleTrivia") {
+    renderPuzzleGame(mediaContainer, day, data);
+  } else if (data.gameType === "timeline") {
+    renderTimelineGame(mediaContainer, data);
+  }
+
+  const voucherBox = document.getElementById("modal-voucher");
+  if (data.voucher) {
+    voucherBox.classList.remove("hidden");
+    voucherBox.innerHTML = `
+      <h3>${data.voucher.title}</h3>
+      <p>${data.voucher.description}</p>
+    `;
+  } else {
+    voucherBox.classList.add("hidden");
+    voucherBox.innerHTML = "";
+  }
+
+  saveOpenedDay(day);
+  renderGrid();
+  updateProgress();
+
+  document.getElementById("day-modal").classList.remove("hidden");
+}
+
+function renderGrid() {
+  const grid = document.getElementById("calendar-grid");
+  const openedDays = getOpenedDays();
+  grid.innerHTML = "";
+
+  const tones = ["tone-emerald", "tone-obsidian", "tone-silver"];
+
+  VISUAL_DAY_ORDER.forEach((day, idx) => {
+    const unlocked = isDayUnlocked(day);
+    const opened = openedDays.includes(day);
+    const content = DAYS_CONTENT[day];
+    const layout = TILE_LAYOUT_MAP[day] || {};
+    const toneClass = layout.tone || tones[idx % tones.length];
+
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = `tile ${toneClass}`;
+    if (layout.span) tile.classList.add(layout.span);
+
+    if (!unlocked) {
+      tile.classList.add("locked");
+    } else if (opened) {
+      tile.classList.add("opened");
+    } else {
+      tile.classList.add("available");
+    }
+
+    const symbol = !unlocked ? "🔒" : opened ? (content?.icon || "🐍") : "✦";
+    const statusText = !unlocked
+      ? `${day} de dic`
+      : opened
+      ? "Abierto"
+      : "¡Abrir hoy!";
+
+    if (day === 24) {
+      tile.innerHTML = `
+        <span class="day-24-badge">EL GRAN DÍA</span>
+        <span class="tile-num">24</span>
+        <span class="tile-sub">${!unlocked ? "24 de dic" : opened ? "Abierto" : "¡Sorpresa final!"}</span>
+      `;
+    } else {
+      tile.innerHTML = `
+        <div class="tile-top">
+          <span>${symbol}</span>
+          <span>${statusText}</span>
+        </div>
+        <div class="tile-num">${day}</div>
+      `;
+    }
+
+    tile.addEventListener("click", () => {
+      if (!unlocked) {
+        showToast(`Esta puerta se abre el ${day} de diciembre.`);
+        return;
+      }
+      openDayModal(day);
+    });
+
+    grid.appendChild(tile);
+  });
+}
+
+document.getElementById("close-modal").addEventListener("click", () => {
+  document.getElementById("day-modal").classList.add("hidden");
+  document.querySelectorAll("#day-modal audio, #day-modal video").forEach((m) => m.pause());
+});
+
+document.getElementById("day-modal").addEventListener("click", (e) => {
+  if (e.target.id === "day-modal") {
+    document.getElementById("day-modal").classList.add("hidden");
+    document.querySelectorAll("#day-modal audio, #day-modal video").forEach((m) => m.pause());
+  }
+});
+
+function initParticles() {
+  const canvas = document.getElementById("particles-canvas");
+  const ctx = canvas.getContext("2d");
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  const sparks = Array.from({ length: 45 }, (_, i) => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 2 + 0.7,
+    speedY: Math.random() * 0.45 + 0.15,
+    speedX: (Math.random() - 0.5) * 0.25,
+    color: i % 3 === 0 ? "rgba(214, 178, 110, 0.55)" : "rgba(82, 214, 158, 0.42)"
+  }));
+
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
   });
 
-  renderGrid();
-})();
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (const s of sparks) {
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      s.y += s.speedY;
+      s.x += s.speedX;
+      if (s.y > height) {
+        s.y = -6;
+        s.x = Math.random() * width;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+applyPersonalization();
+initPlatformSequence();
+initParticles();
+renderGrid();
+updateProgress();

@@ -3,48 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendario de Adviento · Porotita 🐍✨</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Calendario de Adviento · Hogwarts &amp; Slytherin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-particles" aria-hidden="true"></div>
-
-  <header class="hero">
-    <div class="crest-badge">SLYTHERIN · DICIEMBRE 2026</div>
-    <h1>Calendario de Adviento de Porotita</h1>
-    <p class="hero-subtitle">24 puertas mágicas preparadas con cariño para ti. Abre una cada día hasta Navidad.</p>
-    <div class="status-bar">
-      <span id="statusDate">Cargando fecha...</span>
-      <span class="dot">•</span>
-      <span id="statusOpened">0 / 24 abiertas</span>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="calendarGrid" class="calendar-grid" aria-label="Puertas del calendario de adviento"></section>
-  </main>
-
-  <footer class="footer">
-    <p>Hecho con magia y amor para Francisca · Navidad 2026 🐍💚</p>
-  </footer>
-
-  <!-- Modal de cada día -->
-  <div id="dayModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div id="modalCard" class="modal-card">
-      <button id="closeModalBtn" class="modal-close" aria-label="Cerrar ventana">&times;</button>
-      <div class="modal-header">
-        <span id="modalDayBadge" class="modal-day-badge">DÍA 1</span>
-        <h2 id="modalTitle">Título del día</h2>
+  <!-- Escenario atmosférico de Hogwarts y estandartes de Slytherin -->
+  <div class="hogwarts-backdrop" aria-hidden="true">
+    <div class="castle-silhouette"></div>
+    <div class="castle-windows"></div>
+    <div class="slytherin-banners">
+      <div class="banner banner-left">
+        <span class="banner-emblem">🐍</span>
+        <span class="banner-label">SLYTHERIN</span>
       </div>
-      <div id="modalBody" class="modal-body"></div>
+      <div class="banner banner-right">
+        <span class="banner-emblem">✦</span>
+        <span class="banner-label">HOGWARTS</span>
+      </div>
     </div>
   </div>
 
-  <!-- Toast de aviso -->
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ==================== SECUENCIA ANDÉN 9 ¾ -> EXPRESO ==================== -->
+  <section id="platform-gate" class="platform-gate" aria-label="Andén 9 y tres cuartos">
+    <div class="brick-wall-overlay"></div>
+
+    <div id="stage-platform" class="gate-stage">
+      <div class="platform-sign">
+        <span class="sign-top">PLATFORM</span>
+        <span class="sign-num">9 <small>¾</small></span>
+      </div>
+
+      <p id="gate-kicker" class="gate-kicker">KING'S CROSS · DICIEMBRE 2026</p>
+      <h2 id="gate-headline" class="gate-headline">Un boleto mágico<br>te espera al otro lado</h2>
+
+      <button id="cross-wall-btn" class="ticket-btn" type="button">
+        <span class="ticket-left">
+          <span class="ticket-class">HOGWARTS EXPRESS</span>
+          <strong id="ticket-passenger" class="ticket-passenger">Porotita</strong>
+          <span class="ticket-route">Andén 9 ¾ ➔ Castillo de Hogwarts</span>
+        </span>
+        <span class="ticket-stub">
+          <span>CRUZAR</span>
+          <span class="ticket-arrow">➔</span>
+        </span>
+      </button>
+      <p class="gate-hint">Toca tu boleto para atravesar el andén</p>
+    </div>
+
+    <div id="stage-train" class="gate-stage train-stage hidden" aria-hidden="true">
+      <div class="steam-cloud"></div>
+      <div class="express-train">
+        <div class="locomotive-chimney"></div>
+        <div class="locomotive-cabin"></div>
+        <div class="locomotive-boiler">
+          <span class="boiler-badge">5972</span>
+        </div>
+        <div class="locomotive-front"></div>
+        <div class="train-wheels">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <p class="train-caption">Llegando a Hogwarts · Sala Común de Slytherin…</p>
+    </div>
+  </section>
+
+  <!-- ==================== TABLERO PRINCIPAL SLYTHERIN & HOGWARTS ==================== -->
+  <div id="calendar-app" class="calendar-app is-hidden">
+    <header class="hero">
+      <p class="hero-for">PARA</p>
+      <h1 id="recipient-name" class="recipient-name">Porotita</h1>
+      <p id="hero-message" class="hero-message">
+        Este diciembre, cada día tienes un pequeño hechizo y una sorpresa hasta Navidad. Abre una puerta por día… sin usar Giratiempos.
+      </p>
+      <p id="hero-signoff" class="hero-signoff">Con cariño, tu mago favorito</p>
+
+      <div class="progress-bar-container">
+        <div class="progress-info">
+          <span id="progress-text">0 de 24 puertas abiertas</span>
+          <span id="today-label"></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="calendar-grid" class="bento-grid" aria-label="Calendario de Adviento">
+        <!-- Las 24 tarjetas se generan desde app.js -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>🐍 Hogwarts · Estandartes de Slytherin · Diciembre ✦</p>
+    </footer>
+  </div>
+
+  <!-- Modal para ver el contenido del día -->
+  <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+      <div id="modal-tag" class="modal-tag">PUERTA #1</div>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div id="modal-media" class="modal-media"></div>
+      <p id="modal-body" class="modal-body"></p>
+      <div id="modal-voucher" class="modal-voucher hidden"></div>
+    </div>
+  </div>
+
+  <!-- Aviso inferior -->
+  <div id="toast" class="toast hidden"></div>
 
   <script src="dias.js"></script>
   <script src="app.js"></script>

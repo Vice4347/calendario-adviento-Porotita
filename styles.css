@@ -1,22 +1,17 @@
-/* ==========================================================================
-   Calendario de Adviento — Temática Hogwarts / Slytherin & Navidad
-   ========================================================================== */
 :root {
-  --bg-deep: #07110d;
-  --bg-card: #0e1f18;
-  --bg-card-hover: #142b21;
-  --emerald: #1f6f50;
-  --emerald-bright: #2ea376;
-  --emerald-glow: rgba(46, 163, 118, 0.35);
-  --gold: #d9b45b;
-  --gold-light: #f3dc9b;
-  --silver: #cbd5d1;
-  --text-main: #f4f7f5;
-  --text-muted: #a7bdb4;
-  --border-subtle: rgba(217, 180, 91, 0.25);
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --shadow-card: 0 14px 35px rgba(0, 0, 0, 0.45);
+  --emerald-deep: #071b14;
+  --emerald-mid: #0d3326;
+  --slytherin-green: #14533b;
+  --slytherin-bright: #248a62;
+  --obsidian: #090d0c;
+  --obsidian-card: #111916;
+  --silver: #d4dde0;
+  --silver-muted: #93a3a8;
+  --gold-antique: #d6b26e;
+  --parchment: #f3efe6;
+  --border-slytherin: rgba(52, 168, 120, 0.34);
+  --border-silver: rgba(212, 221, 224, 0.24);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -26,617 +21,974 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at 50% 0%, #133125 0%, var(--bg-deep) 65%);
-  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(214, 178, 110, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 20% 85%, rgba(20, 83, 59, 0.35) 0%, transparent 50%),
+    linear-gradient(180deg, #09131c 0%, #0a2219 52%, #060908 100%);
+  color: var(--parchment);
   min-height: 100vh;
-  line-height: 1.6;
   overflow-x: hidden;
+  position: relative;
 }
 
-.ambient-particles {
+/* ==================== FONDO DE HOGWARTS + BANDERAS SLYTHERIN ==================== */
+.hogwarts-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 15% 25%, rgba(243, 220, 155, 0.35), transparent),
-    radial-gradient(2px 2px at 72% 18%, rgba(46, 163, 118, 0.4), transparent),
-    radial-gradient(1.5px 1.5px at 42% 68%, rgba(243, 220, 155, 0.25), transparent),
-    radial-gradient(2px 2px at 85% 75%, rgba(217, 180, 91, 0.3), transparent);
   z-index: 0;
+  overflow: hidden;
 }
 
-/* Header */
-.hero {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: 3rem 1.25rem 2rem;
-  max-width: 780px;
-  margin: 0 auto;
+.castle-silhouette {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 36vh;
+  min-height: 190px;
+  opacity: 0.24;
+  background:
+    linear-gradient(to top, #050807 62%, transparent 62%) 50% 100% / 110px 100% no-repeat,
+    linear-gradient(to top, #050807 46%, transparent 46%) 22% 100% / 82px 100% no-repeat,
+    linear-gradient(to top, #050807 52%, transparent 52%) 78% 100% / 90px 100% no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      #050807 0px,
+      #050807 26px,
+      transparent 26px,
+      transparent 38px
+    ) 0% 100% / 100% 68px no-repeat,
+    linear-gradient(to top, #050807 24%, transparent 24%) 0% 100% / 100% 100% no-repeat;
+  filter: drop-shadow(0 -8px 24px rgba(36, 138, 98, 0.18));
 }
 
-.crest-badge {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  background: rgba(217, 180, 91, 0.08);
-  margin-bottom: 1rem;
+.castle-windows {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 35px;
+  height: 150px;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle, rgba(255, 214, 128, 0.75) 1.6px, transparent 2.5px);
+  background-size: 46px 34px;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 90%);
 }
 
-.hero h1 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.9rem, 4.5vw, 3rem);
-  font-weight: 800;
-  color: var(--gold-light);
-  text-shadow: 0 4px 24px rgba(217, 180, 91, 0.25);
-  margin-bottom: 0.65rem;
+.slytherin-banners {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5%;
 }
 
-.hero-subtitle {
-  color: var(--text-muted);
-  font-size: 1rem;
-  max-width: 560px;
-  margin: 0 auto 1.25rem;
-}
-
-.status-bar {
-  display: inline-flex;
+.banner {
+  width: 66px;
+  height: 152px;
+  background: linear-gradient(180deg, #0e3d2b 0%, #082218 78%, #13211c 100%);
+  border-left: 2px solid rgba(214, 178, 110, 0.42);
+  border-right: 2px solid rgba(214, 178, 110, 0.42);
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  background: rgba(14, 31, 24, 0.85);
-  border: 1px solid var(--border-subtle);
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: var(--silver);
+  padding-top: 1.15rem;
+  gap: 0.35rem;
+  opacity: 0.55;
+  transform-origin: top center;
+  animation: bannerSway 6s ease-in-out infinite;
 }
 
-.status-bar .dot {
-  color: var(--gold);
+.banner-right {
+  animation-delay: -3s;
 }
 
-/* Grid */
-.container {
-  position: relative;
-  z-index: 1;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0.5rem 1.25rem 3.5rem;
+@keyframes bannerSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.6deg); }
 }
 
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
+.banner-emblem {
+  font-size: 1.15rem;
 }
 
-@media (min-width: 768px) {
-  .calendar-grid {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1.15rem;
+.banner-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold-antique);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    width: 44px;
+    height: 112px;
+    padding-top: 0.75rem;
+  }
+  .banner-emblem {
+    font-size: 0.9rem;
   }
 }
 
-.door-card {
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==================== ANDÉN 9 ¾ + TREN ==================== */
+.platform-gate {
   position: relative;
-  aspect-ratio: 1 / 1.08;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, var(--bg-card) 0%, #091510 100%);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  z-index: 5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(circle at center, #2d1816 0%, #140c0b 55%, #071510 100%);
+  overflow: hidden;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.brick-wall-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(335deg, rgba(0,0,0,0.65) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0,0,0,0.65) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(0,0,0,0.65) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0,0,0,0.65) 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+  pointer-events: none;
+}
+
+.platform-gate.is-crossing .brick-wall-overlay {
+  animation: brickDissolve 0.9s forwards;
+}
+
+@keyframes brickDissolve {
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+    filter: blur(8px);
+  }
+}
+
+.platform-gate.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.platform-gate.is-gone {
+  display: none;
+}
+
+.gate-stage {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 460px;
+  width: 100%;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.gate-stage.hidden {
+  display: none;
+}
+
+.platform-sign {
+  width: 122px;
+  height: 122px;
+  margin: 0 auto 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbf8f1, #e4dccb);
+  border: 5px solid #1e1e1e;
+  box-shadow: 0 0 0 3px var(--gold-antique), 0 16px 35px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-  padding: 1rem;
-  text-align: center;
-  overflow: hidden;
-  color: var(--text-main);
+  color: #141414;
 }
 
-.door-card::before {
+.sign-top {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.1rem;
+}
+
+.sign-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.sign-num small {
+  font-size: 1.45rem;
+  vertical-align: super;
+}
+
+.gate-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  margin-bottom: 0.55rem;
+}
+
+.gate-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5.5vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--parchment);
+  margin-bottom: 2rem;
+}
+
+.ticket-btn {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, #f3e6c8 0%, #dfc48c 100%);
+  color: #24150e;
+  border: 2px solid #7c1d24;
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(214, 178, 110, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: left;
+}
+
+.ticket-btn:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65), 0 0 32px rgba(214, 178, 110, 0.45);
+}
+
+.ticket-left {
+  flex: 1;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ticket-class {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #7c1d24;
+}
+
+.ticket-passenger {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #16110e;
+}
+
+.ticket-route {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4a3525;
+}
+
+.ticket-stub {
+  width: 84px;
+  background: #7c1d24;
+  color: #f8eed8;
+  border-left: 2px dashed rgba(248, 238, 216, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.ticket-arrow {
+  font-size: 1.15rem;
+}
+
+.gate-hint {
+  margin-top: 0.95rem;
+  font-size: 0.8rem;
+  color: var(--silver-muted);
+}
+
+.train-stage {
+  max-width: 560px;
+}
+
+.express-train {
+  position: relative;
+  width: 260px;
+  height: 92px;
+  margin: 0 auto 1.4rem;
+  animation: trainGlide 1.85s cubic-bezier(0.22, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes trainGlide {
+  0% { transform: translateX(-140%) scale(0.92); opacity: 0; }
+  25% { opacity: 1; }
+  65% { transform: translateX(0%) scale(1); opacity: 1; }
+  100% { transform: translateX(155%) scale(1.04); opacity: 0; }
+}
+
+.locomotive-boiler {
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  width: 145px;
+  height: 46px;
+  background: linear-gradient(180deg, #9a242c 0%, #5c1218 100%);
+  border-radius: 6px 22px 22px 6px;
+  border: 1.5px solid var(--gold-antique);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boiler-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-antique);
+  background: #141414;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid var(--gold-antique);
+}
+
+.locomotive-cabin {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  width: 68px;
+  height: 64px;
+  background: linear-gradient(180deg, #881e25 0%, #4e0f14 100%);
+  border-radius: 8px 8px 0 0;
+  border: 1.5px solid var(--gold-antique);
+}
+
+.locomotive-cabin::after {
   content: "";
   position: absolute;
-  inset: 7px;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  height: 20px;
+  background: rgba(255, 224, 150, 0.85);
+  border-radius: 4px;
+  box-shadow: 0 0 14px rgba(255, 224, 150, 0.7);
+}
+
+.locomotive-chimney {
+  position: absolute;
+  right: 44px;
+  bottom: 62px;
+  width: 18px;
+  height: 22px;
+  background: #1a1a1a;
+  border-top: 3px solid var(--gold-antique);
+  border-radius: 2px;
+}
+
+.locomotive-front {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  width: 14px;
+  height: 34px;
+  background: #1b1b1b;
+  border-radius: 0 10px 10px 0;
+  border-right: 2px solid var(--gold-antique);
+}
+
+.train-wheels {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.train-wheels span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1c1c1c;
+  border: 2.5px solid var(--gold-antique);
+}
+
+.steam-cloud {
+  width: 180px;
+  height: 28px;
+  margin: 0 auto 0.4rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(243, 239, 230, 0.35) 0%, transparent 70%);
+  filter: blur(6px);
+  animation: steamFloat 1.6s ease-out infinite;
+}
+
+@keyframes steamFloat {
+  0% { transform: translateY(6px) scale(0.85); opacity: 0.2; }
+  50% { opacity: 0.7; }
+  100% { transform: translateY(-18px) scale(1.25); opacity: 0; }
+}
+
+.train-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--gold-antique);
+}
+
+/* ==================== CALENDARIO PRINCIPAL ==================== */
+.calendar-app {
+  position: relative;
+  z-index: 2;
+}
+
+.calendar-app.is-hidden {
+  display: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1.25rem 1.75rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.hero-for {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--silver-muted);
+  margin-bottom: 0.25rem;
+}
+
+.recipient-name {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+  font-weight: 700;
+  color: var(--parchment);
+  text-shadow: 0 4px 24px rgba(36, 138, 98, 0.38);
+  line-height: 1.1;
+  margin-bottom: 0.85rem;
+}
+
+.hero-message {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--silver);
+  max-width: 520px;
+  margin: 0 auto 0.65rem;
+}
+
+.hero-signoff {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-antique);
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar-container {
+  max-width: 440px;
+  margin: 0 auto;
+  background: rgba(17, 25, 22, 0.85);
+  border: 1px solid var(--border-slytherin);
   border-radius: 14px;
-  border: 1px dashed rgba(217, 180, 91, 0.2);
-  pointer-events: none;
+  padding: 0.8rem 1.05rem;
+  backdrop-filter: blur(8px);
 }
 
-.door-card.unlocked:hover {
-  transform: translateY(-5px) scale(1.02);
-  border-color: var(--gold);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 22px var(--emerald-glow);
-}
-
-.door-card.today {
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 0 26px rgba(217, 180, 91, 0.28);
-}
-
-.door-card.opened {
-  background: linear-gradient(155deg, #132d23 0%, #0b1b15 100%);
-  border-color: rgba(46, 163, 118, 0.55);
-}
-
-.door-card.locked {
-  opacity: 0.62;
-  cursor: not-allowed;
-  filter: grayscale(0.25);
-}
-
-.door-number {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 2.1rem;
-  font-weight: 800;
-  color: var(--gold-light);
-  line-height: 1;
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--silver-muted);
   margin-bottom: 0.45rem;
 }
 
-.door-status {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
-.door-card.opened .door-status {
-  color: #6ee7b7;
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--slytherin-bright), var(--gold-antique));
+  border-radius: 999px;
+  transition: width 0.5s ease;
 }
 
-.door-card.today .door-status {
-  color: var(--gold-light);
+/* ==================== GRILLA DINÁMICA TIPO BENTO ==================== */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 4rem;
 }
 
-.door-icon {
-  font-size: 1.1rem;
-  margin-bottom: 0.35rem;
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 96px;
+  gap: 0.75rem;
+  grid-auto-flow: dense;
 }
 
-/* Footer */
-.footer {
+@media (min-width: 640px) {
+  .bento-grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 104px;
+    gap: 0.85rem;
+  }
+}
+
+.tile {
+  border-radius: 12px;
+  border: 1px solid var(--border-silver);
+  background: var(--obsidian-card);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
   position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: 1.5rem 1rem 2.5rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* Modal */
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-antique);
+}
+
+.tile.span-w2 {
+  grid-column: span 2;
+}
+
+.tile.span-h2 {
+  grid-row: span 2;
+}
+
+.tile.day-24-tile {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(155deg, #1b4d3a 0%, #0c2219 65%, #19150c 100%);
+  border: 1.5px solid var(--gold-antique);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.tile.tone-emerald {
+  background: linear-gradient(150deg, #123d2d 0%, #0b241b 100%);
+  border-color: rgba(52, 168, 120, 0.38);
+}
+
+.tile.tone-obsidian {
+  background: linear-gradient(150deg, #151e1b 0%, #0c1210 100%);
+}
+
+.tile.tone-silver {
+  background: linear-gradient(150deg, #1c2a25 0%, #101916 100%);
+  border-color: rgba(212, 221, 224, 0.32);
+}
+
+.tile.available {
+  border-color: var(--gold-antique);
+  box-shadow: 0 0 20px rgba(36, 138, 98, 0.35), 0 0 12px rgba(214, 178, 110, 0.2);
+  animation: slytherinPulse 2.8s infinite;
+}
+
+@keyframes slytherinPulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(36, 138, 98, 0.28); }
+  50% { box-shadow: 0 0 26px rgba(214, 178, 110, 0.38); }
+}
+
+.tile.opened {
+  background: linear-gradient(150deg, #184433 0%, #0e291f 100%);
+  border-color: rgba(214, 178, 110, 0.55);
+}
+
+.tile.locked {
+  opacity: 0.78;
+}
+
+.tile-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--silver-muted);
+}
+
+.tile-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--parchment);
+}
+
+.tile.available .tile-num,
+.tile.day-24-tile .tile-num {
+  color: var(--gold-antique);
+}
+
+.day-24-tile .tile-num {
+  font-size: 3.1rem;
+  margin: 0.35rem 0;
+}
+
+.day-24-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  border: 1px solid rgba(214, 178, 110, 0.45);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.tile-sub {
+  font-size: 0.72rem;
+  color: var(--silver-muted);
+}
+
+.tile.available .tile-sub {
+  color: var(--gold-antique);
+  font-weight: 600;
+}
+
+/* ==================== MODAL ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
-  background: rgba(3, 9, 7, 0.82);
+  background: rgba(4, 10, 8, 0.84);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.25rem;
+  z-index: 50;
   opacity: 1;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.25s ease;
 }
 
 .modal-backdrop.hidden {
-  display: none;
   opacity: 0;
+  pointer-events: none;
 }
 
 .modal-card {
-  position: relative;
+  background: linear-gradient(170deg, #10261e 0%, #0b1411 100%);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: 20px;
+  max-width: 520px;
   width: 100%;
-  max-width: 640px;
   max-height: 88vh;
   overflow-y: auto;
-  background: linear-gradient(170deg, #11261e 0%, #091510 100%);
-  border: 1px solid rgba(217, 180, 91, 0.4);
-  border-radius: 24px;
-  padding: 1.75rem 1.5rem 2rem;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+  padding: 2rem 1.75rem;
+  position: relative;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: popIn 0.25s ease;
 }
 
-.modal-close {
+@keyframes popIn {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
   position: absolute;
   top: 1rem;
   right: 1.15rem;
-  width: 38px;
-  height: 38px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--parchment);
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-main);
-  font-size: 1.45rem;
-  line-height: 1;
+  font-size: 1.35rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.modal-close:hover {
-  background: rgba(217, 180, 91, 0.2);
-  transform: scale(1.06);
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 
-.modal-header {
-  text-align: center;
-  margin-bottom: 1.25rem;
-  padding-right: 1.5rem;
-  padding-left: 1.5rem;
-}
-
-.modal-day-badge {
-  display: inline-block;
-  font-size: 0.72rem;
+.modal-tag {
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--gold-light);
-  background: rgba(217, 180, 91, 0.12);
-  border: 1px solid rgba(217, 180, 91, 0.35);
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  margin-bottom: 0.45rem;
 }
 
-.modal-header h2 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.55rem;
-  color: var(--gold-light);
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--parchment);
+  margin-bottom: 1.1rem;
+}
+
+.modal-media img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--border-slytherin);
+}
+
+.modal-media audio {
+  width: 100%;
+  margin-bottom: 1.15rem;
 }
 
 .modal-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--parchment);
+  white-space: pre-line;
+  margin-bottom: 1.1rem;
 }
 
-/* Decoración romántica (Días 7 y 13) */
-.modal-card.romantic-hearts {
-  border-color: rgba(244, 114, 182, 0.55);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(244, 114, 182, 0.18);
+.modal-voucher {
+  margin-top: 1rem;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(20, 83, 59, 0.55), rgba(214, 178, 110, 0.14));
+  border: 1.5px dashed var(--gold-antique);
 }
 
-.hearts-ribbon {
+.modal-voucher h3 {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--gold-antique);
+  margin-bottom: 0.4rem;
+}
+
+.modal-voucher p {
+  font-size: 0.92rem;
+  color: var(--parchment);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0e291f;
+  color: var(--parchment);
+  border: 1px solid var(--gold-antique);
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  box-shadow: var(--shadow);
+  z-index: 60;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+}
+
+.footer {
   text-align: center;
-  font-size: 1.1rem;
+  padding: 1.5rem;
+  color: var(--silver-muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+/* ==================== ESTILOS ADICIONALES (JUEGOS, LÍNEA DE TIEMPO, VIDEO, TARJETAS) ==================== */
+.romantic-card {
+  border-color: #f472b6 !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7), 0 0 28px rgba(244, 114, 182, 0.22) !important;
+}
+
+.romantic-hearts-banner {
+  font-size: 1rem;
   letter-spacing: 0.35rem;
   color: #f9a8d4;
-  margin-bottom: 0.25rem;
-}
-
-/* Imágenes y textos */
-.media-frame {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid rgba(217, 180, 91, 0.28);
-  background: #07100c;
-}
-
-.media-frame img {
-  display: block;
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-}
-
-.media-caption {
-  padding: 0.6rem 0.9rem;
-  font-size: 0.85rem;
-  color: var(--gold-light);
-  background: rgba(14, 31, 24, 0.95);
-  text-align: center;
-  font-weight: 600;
-}
-
-.story-text {
-  font-size: 0.98rem;
-  color: #e8f0ec;
-  white-space: pre-line;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 1.05rem 1.15rem;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* Vales / Tickets clásicos */
-.voucher-box {
-  position: relative;
-  background: linear-gradient(135deg, #16382b 0%, #0e241b 100%);
-  border: 2px dashed var(--gold);
-  border-radius: 18px;
-  padding: 1.4rem 1.25rem;
-  text-align: center;
-  box-shadow: inset 0 0 24px rgba(217, 180, 91, 0.08);
-}
-
-.voucher-label {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #091510;
-  background: var(--gold);
-  padding: 0.22rem 0.75rem;
-  border-radius: 999px;
   margin-bottom: 0.65rem;
 }
 
-.voucher-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.35rem;
-  color: var(--gold-light);
-  margin-bottom: 0.45rem;
+.video-placeholder-box {
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: rgba(20, 83, 59, 0.35);
+  border: 1.5px dashed var(--gold-antique);
+  color: var(--parchment);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
 }
 
-.voucher-subtitle {
-  color: #d6e6df;
-  font-size: 0.95rem;
-}
-
-.voucher-note {
-  margin-top: 0.75rem;
-  font-size: 0.82rem;
-  color: var(--gold-light);
-  opacity: 0.9;
-}
-
-/* Día 15: Gift Card verde claro */
-.giftcard-box {
-  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 55%, #6ee7b7 100%);
-  color: #064e3b;
-  border-radius: 20px;
-  padding: 1.65rem 1.4rem;
+.special-badge-card {
+  margin-top: 0.9rem;
+  padding: 1.2rem;
+  border-radius: 16px;
   text-align: center;
-  border: 2px solid #34d399;
-  box-shadow: 0 14px 30px rgba(16, 185, 129, 0.25);
+  border: 1.5px solid var(--gold-antique);
 }
 
-.giftcard-label {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  background: #065f46;
-  color: #ecfdf5;
-  padding: 0.25rem 0.8rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
+.special-badge-card.mint-card {
+  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 65%, #6ee7b7 100%);
+  color: #064e3b;
+  border-color: #10b981;
 }
 
-.giftcard-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 800;
+.special-badge-card.mint-card h3 {
   color: #022c22;
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
   margin-bottom: 0.35rem;
 }
 
-.giftcard-sub {
-  font-size: 0.9rem;
-  color: #065f46;
-  font-weight: 600;
+.special-badge-card.vip-card {
+  background: linear-gradient(145deg, #1d2229 0%, #0f241b 100%);
+  color: var(--parchment);
 }
 
-/* Día 16: Doble ticket apilado */
-.double-voucher-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.special-badge-card.vip-card h3 {
+  color: var(--gold-antique);
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
 }
 
-.double-voucher-stack .voucher-box:nth-child(2) {
-  transform: rotate(-0.8deg);
-  border-color: var(--gold-light);
+.special-badge-card.gourmet-card {
+  background: linear-gradient(145deg, #2a1816 0%, #122920 100%);
+  color: var(--parchment);
 }
 
-/* Día 17: Pase VIP */
-.vip-pass-box {
-  background: linear-gradient(145deg, #1b1f24 0%, #0f1714 55%, #1d352a 100%);
-  border: 2px solid var(--gold);
-  border-radius: 20px;
-  padding: 1.6rem 1.35rem;
-  text-align: center;
-  box-shadow: 0 14px 34px rgba(217, 180, 91, 0.22);
+.special-badge-card.gourmet-card h3 {
+  color: var(--gold-antique);
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
 }
 
-.vip-badge {
-  display: inline-block;
-  background: linear-gradient(90deg, #d9b45b, #f3dc9b);
-  color: #111827;
-  font-weight: 800;
-  font-size: 0.74rem;
-  letter-spacing: 0.18em;
-  padding: 0.28rem 0.9rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
-}
-
-.vip-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.45rem;
-  color: var(--gold-light);
-  margin-bottom: 0.45rem;
-}
-
-/* Días 18 y 20: Tarjetas especiales */
-.special-card-box {
-  border-radius: 20px;
-  padding: 1.6rem 1.35rem;
-  text-align: center;
-  border: 1.5px solid rgba(217, 180, 91, 0.45);
-}
-
-.special-card-box.luxury-dinner {
-  background: linear-gradient(145deg, #231715 0%, #14241d 100%);
-  border-color: var(--gold);
-}
-
-.special-card-box.spa-day {
-  background: linear-gradient(145deg, #13332c 0%, #1c453b 100%);
+.special-badge-card.spa-card {
+  background: linear-gradient(145deg, #12382e 0%, #1b4d40 100%);
+  color: var(--parchment);
   border-color: #6ee7b7;
 }
 
-.special-badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  padding: 0.25rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--gold-light);
-  margin-bottom: 0.7rem;
+.special-badge-card.spa-card h3 {
+  color: #a7f3d0;
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
 }
 
-/* Día 13: Reproductor de canción */
-.song-box {
-  background: rgba(15, 36, 27, 0.9);
-  border: 1px solid rgba(244, 114, 182, 0.35);
-  border-radius: var(--radius-md);
+.mini-game-box {
+  background: rgba(9, 20, 16, 0.72);
+  border: 1px solid var(--border-slytherin);
+  border-radius: 16px;
   padding: 1.15rem;
+  margin-top: 0.6rem;
   text-align: center;
 }
 
-.song-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.2rem;
-  color: #fbcfe8;
-  margin-bottom: 0.2rem;
-}
-
-.song-artist {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  margin-bottom: 0.85rem;
-}
-
-.song-box audio {
-  width: 100%;
-  margin-bottom: 0.75rem;
-  border-radius: 999px;
-}
-
-/* Botones */
-.btn-primary,
-.btn-secondary,
-.choice-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.72rem 1.2rem;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.92rem;
+.mini-game-step {
+  font-size: 0.72rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--gold) 0%, #b89138 100%);
-  color: #0b1611;
-  border: none;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-}
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-/* Juegos (Días 6, 12, 22) */
-.game-panel {
-  background: rgba(10, 24, 18, 0.92);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.2rem;
-}
-
-.game-progress {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 0.5rem;
+  color: var(--gold-antique);
+  margin-bottom: 0.45rem;
 }
 
-.game-question {
-  font-size: 1.08rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: var(--text-main);
+.mini-game-q {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--parchment);
+  margin-bottom: 0.9rem;
 }
 
-.choice-grid {
+.mini-game-options {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
-@media (min-width: 520px) {
-  .choice-grid.two-cols {
+@media (min-width: 480px) {
+  .mini-game-options.two-cols {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-.choice-btn {
-  background: rgba(31, 111, 80, 0.22);
-  border: 1px solid rgba(46, 163, 118, 0.45);
-  color: var(--text-main);
-  text-align: center;
-  padding: 0.85rem 1rem;
+.mini-option-btn {
+  padding: 0.72rem 0.9rem;
+  border-radius: 11px;
+  border: 1px solid rgba(214, 178, 110, 0.45);
+  background: rgba(20, 83, 59, 0.35);
+  color: var(--parchment);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
-.choice-btn:hover {
-  background: rgba(46, 163, 118, 0.35);
-  border-color: var(--gold);
+.mini-option-btn:hover {
   transform: translateY(-2px);
+  background: rgba(36, 138, 98, 0.5);
+  border-color: var(--gold-antique);
 }
 
-.choice-btn.selected {
-  background: var(--emerald-bright);
-  color: #05140e;
-  border-color: var(--gold-light);
-}
-
-/* Día 12: Rompecabezas 2x2 */
-.puzzle-grid {
+.puzzle-board {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 4px;
-  max-width: 340px;
-  margin: 0 auto 1rem;
-  border-radius: 14px;
+  max-width: 300px;
+  margin: 0 auto 0.95rem;
+  border-radius: 12px;
   overflow: hidden;
-  border: 2px solid var(--gold);
-  background: #07100c;
+  border: 2px solid var(--gold-antique);
+  background: #07110d;
 }
 
-.puzzle-tile {
+.puzzle-cell {
   aspect-ratio: 4 / 3;
   background-size: 200% 200%;
   background-repeat: no-repeat;
@@ -644,102 +996,63 @@ body {
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--gold-light);
+  color: var(--gold-antique);
   background-color: #10261d;
-  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.puzzle-tile.locked-tile {
+.puzzle-cell.hidden-cell {
   background-image: none !important;
-  border: 1px dashed rgba(217, 180, 91, 0.25);
+  border: 1px dashed rgba(214, 178, 110, 0.25);
 }
 
-/* Día 21: Búsqueda del tesoro */
-.treasure-box {
-  background: linear-gradient(145deg, #241c11 0%, #11221a 100%);
-  border: 1.5px solid var(--gold);
-  border-radius: var(--radius-md);
-  padding: 1.3rem;
-  text-align: center;
-}
-
-.treasure-hint-pill {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(217, 180, 91, 0.16);
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  font-weight: 700;
-  font-size: 0.88rem;
-}
-
-/* Día 23: Línea de tiempo (Antes / El proceso / Ahora) */
-.timeline-tabs {
+.timeline-phase-tabs {
   display: flex;
-  gap: 0.45rem;
   justify-content: center;
-  margin-bottom: 0.5rem;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
 }
 
-.timeline-tab {
-  padding: 0.4rem 0.85rem;
+.timeline-phase-btn {
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  border: 1px solid rgba(214, 178, 110, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--silver);
+  font-size: 0.78rem;
   font-weight: 700;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted);
   cursor: pointer;
 }
 
-.timeline-tab.active {
-  background: var(--gold);
+.timeline-phase-btn.active {
+  background: var(--gold-antique);
   color: #0b1611;
-  border-color: var(--gold);
+  border-color: var(--gold-antique);
 }
 
-.timeline-gallery {
+.timeline-photos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
 }
 
-.timeline-gallery img {
+.timeline-photos-grid img {
   width: 100%;
-  height: 210px;
+  height: 175px;
   object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid rgba(217, 180, 91, 0.3);
+  border-radius: 10px;
+  border: 1px solid var(--border-slytherin);
 }
 
-.timeline-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-/* Toast */
-.toast {
-  position: fixed;
-  bottom: 1.4rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 80;
-  background: #132c22;
-  color: var(--gold-light);
-  border: 1px solid var(--gold);
-  padding: 0.65rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-}
-
-.toast.hidden {
-  display: none;
+.action-mini-btn {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--gold-antique);
+  background: rgba(214, 178, 110, 0.14);
+  color: var(--gold-antique);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
 }
