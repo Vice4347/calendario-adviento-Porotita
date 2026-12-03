@@ -316,40 +316,75 @@ const DAYS_CONTENT = {
     }
   },
   21: {
-    title: "Día 21: Búsqueda del tesoro",
-    icon: "🔍",
+    title: "Día 21: Mapa del Tesoro 🗺️",
+    icon: "🏴‍☠️",
+    theme: "treasure",
     image: null,
+    treasureHeader: {
+      badge: "🧭 EXPEDICIÓN SECRETA · NIVEL 1",
+      coordinates: "33°29′S · MISIÓN EN CASA",
+      steps: [
+        "1. Abre la puerta de tu dormitorio",
+        "2. Acércate a tu clóset",
+        "3. Busca bien en el interior… ¡el botín te espera!"
+      ]
+    },
     message:
-      "Sigue la pista para encontrar un detallito real escondido: busca al interior de tu clóset y mira bien.",
+      "Hoy activamos el modo exploradora 🧭✨ Hay un tesorito real escondido esperando que lo descubras. Sigue las coordenadas del mapa, abre tu clóset y revisa bien en su interior.",
     voucher: {
-      title: "PISTA #1 · BÚSQUEDA DEL TESORO",
-      description: "Revisa al interior de tu clóset para encontrar tu sorpresa escondida."
+      styleClass: "treasure-ticket",
+      kicker: "🏴‍☠️ PERGAMINO DEL TESORO · PISTA #01",
+      title: "COFRE ESCONDIDO EN TU CLÓSET",
+      description:
+        "Sigue la pista: revisa al interior de tu clóset y mira con atención en cada rincón hasta dar con tu sorpresa escondida.",
+      stubIcon: "🗝️",
+      code: "TESORO #21"
     }
   },
   22: {
-    title: "Día 22: ¿Qué preferirías?",
-    icon: "🎲",
+    title: "Día 22: ¿Qué preferirías? 🔥",
+    icon: "🎯",
     gameType: "wouldYouRather",
-    message: "Elige la opción que más te tinca en cada pregunta:",
+    message: "✨ ¡Hora de decidir! Toca o desliza la opción que más te prenda en cada ronda:",
     questions: [
       {
+        badge: "💞 CITA IMPROVISADA",
         question: "¿Qué preferirías para una cita improvisada?",
+        emojiA: "🎁",
+        tagA: "Modo Sorpresa",
         optionA: "Que yo planee todo sin que sepas nada",
+        emojiB: "🧭",
+        tagB: "Modo Espontáneo",
         optionB: "Decidir juntos en el momento según cómo estemos"
       },
       {
+        badge: "🚗 ESCAPADA DE FINDE",
         question: "Para una escapada de fin de semana:",
+        emojiA: "🌲",
+        tagA: "Modo Relax",
         optionA: "Un lugar tranquilo para desconectar",
+        emojiB: "🍔",
+        tagB: "Modo Aventura",
         optionB: "Caminar y comer rico en un barrio entretenido"
       },
       {
+        badge: "🔋 BATERÍA BAJA",
         question: "Si tienes un día cansado:",
+        emojiA: "🧸",
+        tagA: "Modo Regaloneo",
         optionA: "Que te lleve algo rico y nos quedemos tranquilos",
+        emojiB: "🌙",
+        tagB: "Modo Calma",
         optionB: "Que te dé tu espacio y nos veamos luego"
       },
       {
+        badge: "🥂 CELEBRACIÓN",
         question: "Para celebrar algo lindo entre los dos:",
+        emojiA: "🍽️",
+        tagA: "Noche Fuera",
         optionA: "Salir a comer a un lugar que nos guste",
+        emojiB: "🕯️",
+        tagB: "Noche Íntima",
         optionB: "Un plan más íntimo y relajado en casa"
       }
     ],

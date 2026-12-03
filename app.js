@@ -329,7 +329,7 @@ function renderChoiceRounds(container, day, title, rounds) {
   const picks = [...saved];
 
   const box = document.createElement("div");
-  box.className = "mini-game-box";
+  box.className = "mini-game-box wyr-box";
   container.appendChild(box);
 
   function draw() {
@@ -359,16 +359,41 @@ function renderChoiceRounds(container, day, title, rounds) {
     }
 
     const r = rounds[idx];
-    box.innerHTML = `
-      <div class="mini-game-step">RONDA ${idx + 1} DE ${rounds.length}</div>
-      <p class="mini-game-q">${r.question}</p>
-      <div class="mini-game-options two-cols">
-        <button type="button" class="mini-option-btn" data-c="A">${r.optionA}</button>
-        <button type="button" class="mini-option-btn" data-c="B">${r.optionB}</button>
-      </div>
-    `;
+    const hasRichMeta = Boolean(r.emojiA || r.tagA || r.badge);
 
-    box.querySelectorAll(".mini-option-btn").forEach((b) => {
+    if (!hasRichMeta) {
+      box.innerHTML = `
+        <div class="mini-game-step">RONDA ${idx + 1} DE ${rounds.length}</div>
+        <p class="mini-game-q">${r.question}</p>
+        <div class="mini-game-options two-cols">
+          <button type="button" class="mini-option-btn" data-c="A">${r.optionA}</button>
+          <button type="button" class="mini-option-btn" data-c="B">${r.optionB}</button>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="wyr-top-meta">
+          <span class="mini-game-step">RONDA ${idx + 1} DE ${rounds.length}</span>
+          ${r.badge ? `<span class="wyr-round-badge">${r.badge}</span>` : ""}
+        </div>
+        <p class="mini-game-q wyr-question">${r.question}</p>
+        <div class="wyr-cards-grid">
+          <button type="button" class="wyr-choice-card wyr-card-a" data-c="A">
+            <span class="wyr-card-emoji">${r.emojiA || "✨"}</span>
+            <span class="wyr-card-tag">${r.tagA || "OPCIÓN A"}</span>
+            <span class="wyr-card-text">${r.optionA}</span>
+          </button>
+          <div class="wyr-or-pill">VS</div>
+          <button type="button" class="wyr-choice-card wyr-card-b" data-c="B">
+            <span class="wyr-card-emoji">${r.emojiB || "🌟"}</span>
+            <span class="wyr-card-tag">${r.tagB || "OPCIÓN B"}</span>
+            <span class="wyr-card-text">${r.optionB}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    box.querySelectorAll("[data-c]").forEach((b) => {
       b.addEventListener("click", () => {
         const chosen = b.dataset.c === "A" ? r.optionA : r.optionB;
         picks[idx] = { question: r.question, chosen };
@@ -591,6 +616,7 @@ function openDayModal(day) {
   const modalCard = document.querySelector("#day-modal .modal-card");
   modalCard.classList.toggle("romantic-card", Boolean(data.romantic));
   modalCard.classList.toggle("christmas-card", data.theme === "christmas");
+  modalCard.classList.toggle("treasure-card", data.theme === "treasure");
 
   document.getElementById("modal-tag").textContent = `PUERTA #${day} · SLYTHERIN`;
   document.getElementById("modal-title").textContent = data.title;
@@ -611,6 +637,25 @@ function openDayModal(day) {
     xmas.className = "christmas-festive-banner";
     xmas.textContent = "🎄 ✨ ❄️ 🎅 ❄️ ✨ 🎄";
     mediaContainer.appendChild(xmas);
+  }
+
+  if (data.theme === "treasure" && data.treasureHeader) {
+    const th = data.treasureHeader;
+    const mapBox = document.createElement("div");
+    mapBox.className = "treasure-map-panel";
+    mapBox.innerHTML = `
+      <div class="treasure-map-top">
+        <span class="treasure-badge">${th.badge || "🧭 MAPA DEL TESORO"}</span>
+        <span class="treasure-coords">${th.coordinates || ""}</span>
+      </div>
+      <div class="treasure-compass-line">🏴‍☠️ · · · 🧭 · · · 🗺️ · · · 💎</div>
+      ${
+        Array.isArray(th.steps) && th.steps.length
+          ? `<ul class="treasure-steps-list">${th.steps.map((st) => `<li>${st}</li>`).join("")}</ul>`
+          : ""
+      }
+    `;
+    mediaContainer.appendChild(mapBox);
   }
 
   if (data.image) {
