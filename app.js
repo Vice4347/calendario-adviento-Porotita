@@ -590,6 +590,7 @@ function openDayModal(day) {
 
   const modalCard = document.querySelector("#day-modal .modal-card");
   modalCard.classList.toggle("romantic-card", Boolean(data.romantic));
+  modalCard.classList.toggle("christmas-card", data.theme === "christmas");
 
   document.getElementById("modal-tag").textContent = `PUERTA #${day} · SLYTHERIN`;
   document.getElementById("modal-title").textContent = data.title;
@@ -603,6 +604,13 @@ function openDayModal(day) {
     hearts.className = "romantic-hearts-banner";
     hearts.textContent = "💗 ✨ 💖 ✨ 💗";
     mediaContainer.appendChild(hearts);
+  }
+
+  if (data.theme === "christmas") {
+    const xmas = document.createElement("div");
+    xmas.className = "christmas-festive-banner";
+    xmas.textContent = "🎄 ✨ ❄️ 🎅 ❄️ ✨ 🎄";
+    mediaContainer.appendChild(xmas);
   }
 
   if (data.image) {
@@ -662,9 +670,10 @@ function openDayModal(day) {
   }
 
   const voucherBox = document.getElementById("modal-voucher");
+  voucherBox.className = "modal-voucher";
   if (data.voucher) {
-    voucherBox.classList.remove("hidden");
-    voucherBox.classList.toggle("spa-voucher", day === 14);
+    if (day === 14) voucherBox.classList.add("spa-voucher");
+    if (data.voucher.styleClass) voucherBox.classList.add(data.voucher.styleClass);
     voucherBox.innerHTML = `
       <div class="ticket-voucher-layout">
         <div class="ticket-voucher-main">
@@ -680,7 +689,6 @@ function openDayModal(day) {
       </div>
     `;
   } else {
-    voucherBox.classList.remove("spa-voucher");
     voucherBox.classList.add("hidden");
     voucherBox.innerHTML = "";
   }

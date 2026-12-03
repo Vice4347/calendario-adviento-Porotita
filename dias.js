@@ -249,59 +249,71 @@ const DAYS_CONTENT = {
   16: {
     title: "Día 16: Paseo navideño",
     icon: "🎄",
+    theme: "christmas",
     image: null,
-    message: "Un panorama navideño pensado para disfrutar juntos, bien separado del vale del día 9.",
+    message: "✨ Un panorama navideño mágico pensado para disfrutar juntos, recorrer luces y contagiar el espíritu de Navidad 🎅❄️",
     voucher: {
+      styleClass: "christmas-ticket",
+      kicker: "🎄 BOLETO OFICIAL · EDICIÓN NAVIDEÑA ✨",
       title: "VALE POR PASEO NAVIDEÑO",
       description:
-        "Salida a recorrer luces y disfrutar el ambiente navideño juntos."
+        "Salida especial a recorrer luces navideñas, sacar fotos lindas y disfrutar juntos del ambiente de Navidad.",
+      stubIcon: "🎅",
+      code: "NAVIDAD #16"
     }
   },
   17: {
     title: "Día 17: Tú eliges el destino",
     icon: "👑",
-    specialBadge: {
-      styleClass: "vip-card",
-      label: "PASE VIP · LIBRE ELECCIÓN",
-      title: "Salida a libre elección",
-      subtitle: "Tú eliges una salida a comer o al lugar que quieras y se hace realidad."
-    },
-    message: "Hoy el destino y el plan los decides tú.",
-    voucher: null
+    image: null,
+    message: "Hoy el destino, el restaurante y el plan los decides tú.",
+    voucher: {
+      styleClass: "vip-dining-ticket",
+      kicker: "👑 PASE VIP · GASTRONOMÍA & LIBRE ELECCIÓN",
+      title: "TICKET VIP: SALIDA A COMER A ELECCIÓN",
+      description:
+        "Válido por una salida a comer al restaurante, local o lugar que tú elijas, sin restricciones.",
+      stubIcon: "🥂",
+      code: "VIP #17"
+    }
   },
   18: {
     title: "Día 18: Cena de lujo en casa",
     icon: "🍽️",
-    specialBadge: {
-      styleClass: "gourmet-card",
-      label: "VALE · COCINAR JUNTOS",
-      title: "Cena de lujo en casa",
-      subtitle: "Elegimos algo bien rico y lo preparamos juntos con calma en casa."
-    },
-    message: "Un vale para cocinar algo especial y disfrutarlo en casa.",
-    voucher: null
+    image: null,
+    message: "Una noche especial preparada con dedicación para disfrutar una cena de lujo hecha por nosotros.",
+    voucher: {
+      styleClass: "ultra-vip-ticket",
+      kicker: "✦ INVITACIÓN ULTRA VIP · EXPERIENCIA GOURMET ✦",
+      title: "CENA DE LUJO PREPARADA EN CASA",
+      description:
+        "Invitación exclusiva: elegimos un menú espectacular y prepararemos una cena de lujo juntos, con velas, música y todo el ambiente.",
+      stubIcon: "🕯️",
+      code: "ULTRA VIP #18"
+    }
   },
   19: {
     title: "Día 19: Nuestra foto más antigua",
     icon: "💚",
     image: "assets/dia19.jpg",
-    specialBadge: {
-      styleClass: "spa-card",
-      label: "COMODÍN DÍA ESTRESADO",
-      title: "Día estresado: yo me encargo",
-      subtitle: "Cuando tengas un día pesado o estresado, canjea este comodín y yo me encargo de todo para que estés tranquila."
-    },
     message:
-      "Desde cuarto básico hasta hoy es increíble ver cómo hemos crecido y terminado siendo pareja, construyendo nuestra vida y nuestra familia.",
+      "Sin pensarlo, esta foto hoy en día se convierte en algo súper importante, porque no tenemos más fotos de nosotros chicos y nos conocemos hace muchísimos años. Es increíble ver cómo hemos cambiado físicamente y cómo ha ido cambiando nuestra relación con el tiempo. Desde cuarto básico, cuando nos conocimos, de alguna forma siempre hemos estado cercanos, nos hemos visto y compartido la misma sala, hasta tener esta foto tan antigua y terminar hoy siendo pareja. Me sorprende y me encanta ver cómo durante tantos años hemos estado tan cerca y juntos.",
     voucher: null
   },
   20: {
     title: "Día 20: Nuestros inicios",
-    icon: "📸",
-    image: "assets/dia23-antes-1.jpg",
-    message:
-      "Abrimos la recta final recordando de dónde venimos y cómo empezó todo antes de imaginar hasta dónde llegaríamos.",
-    voucher: null
+    icon: "🃏",
+    image: null,
+    message: "Un comodín especial para que te relajes por completo y dejes todo en mis manos.",
+    voucher: {
+      styleClass: "wildcard-ticket",
+      kicker: "🃏 COMODÍN OFICIAL · DÍA SIN PREOCUPACIONES",
+      title: "COMODÍN: DÍA TRANQUILO Y «SÍ A TODO»",
+      description:
+        "Válido por un día completamente tranquilo sin que tengas que hacer absolutamente nada: yo me encargo de todo y te diré que sí a todo lo que pidas y necesites.",
+      stubIcon: "✨",
+      code: "COMODÍN #20"
+    }
   },
   21: {
     title: "Día 21: Búsqueda del tesoro",

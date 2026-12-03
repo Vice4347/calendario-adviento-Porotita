@@ -1375,3 +1375,117 @@ body {
   background: linear-gradient(180deg, #2f6653 0%, #1d4437 100%);
   color: #eef8f4;
 }
+
+/* ================= ESTILOS DÍAS 16, 17, 18 Y 20 ================= */
+.modal-card.christmas-card {
+  background: radial-gradient(circle at top, #1d3c2b 0%, #2a0e14 55%, #0c1713 100%);
+  border: 2px solid #f5d076;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72), 0 0 32px rgba(220, 38, 38, 0.25);
+}
+
+.christmas-festive-banner {
+  font-size: 1.05rem;
+  letter-spacing: 0.35rem;
+  color: #fde68a;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+.modal-voucher.christmas-ticket {
+  background: linear-gradient(135deg, #fffaf0 0%, #f5e6c8 100%);
+  color: #1f2937;
+  border: 2px solid #b91c1c;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 20px rgba(220, 38, 38, 0.25);
+}
+
+.modal-voucher.christmas-ticket .ticket-voucher-kicker {
+  color: #b91c1c;
+}
+
+.modal-voucher.christmas-ticket .ticket-voucher-stub {
+  background: linear-gradient(180deg, #b91c1c 0%, #14532d 100%);
+  color: #fef3c7;
+}
+
+/* Ticket VIP Gastronómico (Día 17) */
+.modal-voucher.vip-dining-ticket {
+  background: linear-gradient(135deg, #16181d 0%, #242018 65%, #121417 100%);
+  color: #f8fafc;
+  border: 2px solid #e6c170;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(230, 193, 112, 0.28);
+}
+
+.modal-voucher.vip-dining-ticket .ticket-voucher-kicker {
+  color: #e6c170;
+}
+
+.modal-voucher.vip-dining-ticket h3 {
+  color: #fde68a;
+}
+
+.modal-voucher.vip-dining-ticket p {
+  color: #e2e8f0;
+}
+
+.modal-voucher.vip-dining-ticket .ticket-voucher-stub {
+  background: linear-gradient(180deg, #d6b26e 0%, #9f7934 100%);
+  color: #111315;
+  border-left: 2px dashed rgba(17, 19, 21, 0.55);
+}
+
+.modal-voucher.vip-dining-ticket .ticket-stub-code {
+  color: #111315;
+}
+
+/* Invitación Ultra VIP Cena de Lujo (Día 18) */
+.modal-voucher.ultra-vip-ticket {
+  background: linear-gradient(135deg, #270d16 0%, #180910 55%, #2b1a0e 100%);
+  color: #fdf6ec;
+  border: 2px solid #f3cf7a;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72), 0 0 28px rgba(243, 207, 122, 0.35);
+}
+
+.modal-voucher.ultra-vip-ticket .ticket-voucher-kicker {
+  color: #f3cf7a;
+}
+
+.modal-voucher.ultra-vip-ticket h3 {
+  color: #fff2cc;
+  text-shadow: 0 2px 10px rgba(243, 207, 122, 0.25);
+}
+
+.modal-voucher.ultra-vip-ticket p {
+  color: #f3e8d8;
+}
+
+.modal-voucher.ultra-vip-ticket .ticket-voucher-stub {
+  background: linear-gradient(180deg, #4c1124 0%, #2a0813 100%);
+  color: #f3cf7a;
+  border-left: 2px dashed rgba(243, 207, 122, 0.65);
+}
+
+/* Comodín Día Tranquilo (Día 20) */
+.modal-voucher.wildcard-ticket {
+  background: linear-gradient(135deg, #0f2f26 0%, #164236 60%, #1d362d 100%);
+  color: #f0fdf4;
+  border: 2px solid #6ee7b7;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(110, 231, 183, 0.22);
+}
+
+.modal-voucher.wildcard-ticket .ticket-voucher-kicker {
+  color: #6ee7b7;
+}
+
+.modal-voucher.wildcard-ticket h3 {
+  color: #d1fae5;
+}
+
+.modal-voucher.wildcard-ticket p {
+  color: #dcfce7;
+}
+
+.modal-voucher.wildcard-ticket .ticket-voucher-stub {
+  background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+  color: #a7f3d0;
+  border-left: 2px dashed rgba(167, 243, 208, 0.6);
+}
