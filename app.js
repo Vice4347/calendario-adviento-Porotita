@@ -170,6 +170,159 @@ function updateProgress() {
     : `Hoy: ${now.toLocaleDateString("es-CL", options)}`;
 }
 
+function renderSwipeDuelGame(container, day, title, rounds) {
+  const saved = getSavedAnswers()[`day_${day}`]?.answers || [];
+  let idx = 0;
+  const picks = [...saved];
+
+  const box = document.createElement("div");
+  box.className = "mini-game-box swipe-duel-box";
+  container.appendChild(box);
+
+  function commitChoice(side) {
+    const r = rounds[idx];
+    if (!r) return;
+    const chosen = side === "left" ? r.optionA : r.optionB;
+    picks[idx] = { question: r.category || r.question, chosen };
+    idx += 1;
+    if (idx >= rounds.length) {
+      recordGameAnswers(day, title, picks);
+    }
+    draw();
+  }
+
+  function draw() {
+    if (idx >= rounds.length) {
+      box.innerHTML = `
+        <div class="mini-game-step">¡DUELO COMPLETADO!</div>
+        <p class="mini-game-q">Tus elecciones quedaron guardadas 💚</p>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;text-align:left;font-size:0.86rem;">
+          ${picks
+            .map(
+              (p, i) =>
+                `<div style="padding:0.5rem 0.7rem;background:rgba(255,255,255,0.05);border:1px solid rgba(214,178,110,0.2);border-radius:10px;">
+                  <strong style="color:var(--silver-muted);">${i + 1}. ${p.question}:</strong><br/>
+                  <span style="color:var(--gold-antique);font-weight:600;">→ ${p.chosen}</span>
+                </div>`
+            )
+            .join("")}
+        </div>
+        <button type="button" class="action-mini-btn" id="retrySwipeBtn">Volver a deslizar</button>
+      `;
+      box.querySelector("#retrySwipeBtn").addEventListener("click", () => {
+        idx = 0;
+        picks.length = 0;
+        draw();
+      });
+      return;
+    }
+
+    const r = rounds[idx];
+    const cat = r.category || r.question;
+    box.innerHTML = `
+      <div class="mini-game-step">RONDA ${idx + 1} DE ${rounds.length} · DESLIZA O TOCA</div>
+      <div class="swipe-deck-stage">
+        <div class="swipe-card" id="activeSwipeCard" role="region" aria-label="Tarjeta deslizable">
+          <div class="swipe-badge swipe-badge-left" id="badgeLeft">⬅️ OPCIÓN IZQUIERDA</div>
+          <div class="swipe-badge swipe-badge-right" id="badgeRight">OPCIÓN DERECHA ➡️</div>
+          <span class="swipe-cat-pill">${cat}</span>
+          <div class="swipe-split-preview">
+            <div class="swipe-side-opt left-opt">
+              <span class="swipe-dir-hint">← Desliza izq.</span>
+              <p>${r.optionA}</p>
+            </div>
+            <div class="swipe-vs-divider">O</div>
+            <div class="swipe-side-opt right-opt">
+              <span class="swipe-dir-hint">Desliza der. →</span>
+              <p>${r.optionB}</p>
+            </div>
+          </div>
+          <div class="swipe-drag-cue">⇄ Arrastra la tarjeta hacia tu favorita</div>
+        </div>
+      </div>
+      <div class="swipe-quick-btns">
+        <button type="button" class="mini-option-btn swipe-btn-left" id="pickLeftBtn">← ${r.optionA}</button>
+        <button type="button" class="mini-option-btn swipe-btn-right" id="pickRightBtn">${r.optionB} →</button>
+      </div>
+    `;
+
+    const card = box.querySelector("#activeSwipeCard");
+    const badgeLeft = box.querySelector("#badgeLeft");
+    const badgeRight = box.querySelector("#badgeRight");
+    const btnLeft = box.querySelector("#pickLeftBtn");
+    const btnRight = box.querySelector("#pickRightBtn");
+
+    let startX = 0;
+    let currentX = 0;
+    let dragging = false;
+    let locked = false;
+
+    function triggerSwipe(side) {
+      if (locked) return;
+      locked = true;
+      card.style.transition = "transform 0.28s ease, opacity 0.28s ease";
+      card.style.transform = side === "left" ? "translateX(-125%) rotate(-14deg)" : "translateX(125%) rotate(14deg)";
+      card.style.opacity = "0";
+      setTimeout(() => commitChoice(side), 240);
+    }
+
+    btnLeft.addEventListener("click", () => triggerSwipe("left"));
+    btnRight.addEventListener("click", () => triggerSwipe("right"));
+
+    card.addEventListener("pointerdown", (e) => {
+      if (locked) return;
+      dragging = true;
+      startX = e.clientX;
+      currentX = 0;
+      card.style.transition = "none";
+      card.setPointerCapture(e.pointerId);
+    });
+
+    card.addEventListener("pointermove", (e) => {
+      if (!dragging || locked) return;
+      currentX = e.clientX - startX;
+      const rot = Math.max(-15, Math.min(15, currentX * 0.06));
+      card.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+
+      const ratio = Math.min(1, Math.abs(currentX) / 85);
+      if (currentX < -12) {
+        badgeLeft.style.opacity = String(ratio);
+        badgeRight.style.opacity = "0";
+        card.style.borderColor = `rgba(94, 234, 212, ${0.35 + ratio * 0.65})`;
+      } else if (currentX > 12) {
+        badgeRight.style.opacity = String(ratio);
+        badgeLeft.style.opacity = "0";
+        card.style.borderColor = `rgba(214, 178, 110, ${0.35 + ratio * 0.65})`;
+      } else {
+        badgeLeft.style.opacity = "0";
+        badgeRight.style.opacity = "0";
+        card.style.borderColor = "rgba(214, 178, 110, 0.45)";
+      }
+    });
+
+    function endDrag() {
+      if (!dragging || locked) return;
+      dragging = false;
+      if (currentX <= -75) {
+        triggerSwipe("left");
+      } else if (currentX >= 75) {
+        triggerSwipe("right");
+      } else {
+        card.style.transition = "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease";
+        card.style.transform = "translateX(0px) rotate(0deg)";
+        card.style.borderColor = "rgba(214, 178, 110, 0.45)";
+        badgeLeft.style.opacity = "0";
+        badgeRight.style.opacity = "0";
+      }
+    }
+
+    card.addEventListener("pointerup", endDrag);
+    card.addEventListener("pointercancel", endDrag);
+  }
+
+  draw();
+}
+
 function renderChoiceRounds(container, day, title, rounds) {
   const saved = getSavedAnswers()[`day_${day}`]?.answers || [];
   let idx = 0;
@@ -421,7 +574,9 @@ function openDayModal(day) {
     mediaContainer.appendChild(badge);
   }
 
-  if (data.gameType === "quickDuel") {
+  if (data.gameType === "swipeDuel") {
+    renderSwipeDuelGame(mediaContainer, day, data.title, data.rounds || []);
+  } else if (data.gameType === "quickDuel") {
     renderChoiceRounds(mediaContainer, day, data.title, data.rounds || []);
   } else if (data.gameType === "wouldYouRather") {
     renderChoiceRounds(mediaContainer, day, data.title, data.questions || []);
@@ -435,8 +590,18 @@ function openDayModal(day) {
   if (data.voucher) {
     voucherBox.classList.remove("hidden");
     voucherBox.innerHTML = `
-      <h3>${data.voucher.title}</h3>
-      <p>${data.voucher.description}</p>
+      <div class="ticket-voucher-layout">
+        <div class="ticket-voucher-main">
+          <span class="ticket-voucher-kicker">${data.voucher.kicker || "BOLETO OFICIAL · HOGWARTS & SLYTHERIN"}</span>
+          <h3>${data.voucher.title}</h3>
+          <p>${data.voucher.description}</p>
+        </div>
+        <div class="ticket-voucher-stub">
+          <span class="ticket-stub-icon">${data.voucher.stubIcon || "🎟️"}</span>
+          <span class="ticket-stub-code">${data.voucher.code || `DÍA #${String(day).padStart(2, "0")}`}</span>
+          <span class="ticket-stub-valid">CANJEABLE</span>
+        </div>
+      </div>
     `;
   } else {
     voucherBox.classList.add("hidden");

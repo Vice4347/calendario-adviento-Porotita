@@ -39,11 +39,11 @@ const DAYS_CONTENT = {
     }
   },
   3: {
-    title: "Día 3: Museo, playa y mini donas",
-    icon: "🕯️",
-    image: "assets/dia3.svg",
+    title: "Día 3: Playa, la Nani y mini donas",
+    icon: "💋",
+    image: "assets/dia3.jpg",
     message:
-      "Me acuerdo demasiado de ese día cuando fuimos al museo, después terminamos en la playa, pasamos con la Nani y cerramos comiendo mini donas. Son de esos momentos simples que quedan guardados como mis favoritos contigo.",
+      "Un recuerdo que guardo con muchísimo cariño de cuando recién nos estábamos conociendo, creo que era nuestro primer mes. Habíamos recién vuelto de la playa donde pasó nuestro primer beso, invitamos a la Nani a la casa a cocinar, creo que unas mini donas, y nos sacamos esta foto donde quedé todo marcado de labial y tú aún tenías las conchitas en el pelo, aunque acá no se vean. Es de las únicas fotos que tenemos los tres y hace rato no la vemos, me gustaría que nos volviéramos a juntar y quizás volver a ir a la playa con ella.",
     voucher: null
   },
   4: {
@@ -52,55 +52,68 @@ const DAYS_CONTENT = {
     image: null,
     message: "Un despertar tranquilo para que partas el día sin apuros.",
     voucher: {
+      kicker: "TICKET OFICIAL · SERVICIO A LA HABITACIÓN",
       title: "VALE POR DESAYUNO EN LA CAMA",
       description:
-        "Preparado por mí con todo lo rico que te gusta, sin que tengas que mover un dedo."
+        "Preparado por mí con todo lo rico que te gusta, sin que tengas que mover un dedo.",
+      stubIcon: "🥐",
+      code: "TICKET #04"
     }
   },
   5: {
-    title: "Día 5: Naranja entera",
-    icon: "💚",
-    image: "assets/dia5.svg",
+    title: "Día 5: La fuerza con la que sales adelante",
+    icon: "🧡",
+    image: "assets/dia5.jpg",
     message:
-      "Hoy solo quería recordarte lo increíble y valiosa que eres. No eres la mitad de nadie: eres una naranja entera, fuerte, capaz y llena de luz propia. Admiro muchísimo cómo sales adelante en todo.",
+      "Nunca me voy a cansar de recordarte y valorar lo fuerte y valiente que eres ante todo lo que te ha tocado vivir. Siempre has tenido esa fuerza para levantarte todos los días y salir adelante pase lo que pase, incluso con tu hija y con tantas complejidades en el camino, lográndolo siempre y volviendo a sacar una sonrisa, a reírte y a ser feliz aunque a veces cueste mucho. Te digo que eres un poco amachada en el mejor sentido, porque tienes una fortaleza enorme que admiro un montón. Tú nunca vas a ser solo media naranja, porque eres una naranja entera, puedes sola, y me encanta verte resolver y seguir adelante con tanta garra.",
     voucher: null
   },
   6: {
     title: "Día 6: Duelo relámpago",
     icon: "⚡",
-    gameType: "quickDuel",
-    message: "Elige rápido sin darle muchas vueltas en cada ronda:",
+    gameType: "swipeDuel",
+    message: "Desliza la tarjeta a la izquierda o a la derecha (o toca una opción) en cada ronda:",
     rounds: [
       {
-        question: "¿Qué comida preferirías comer hoy?",
-        optionA: "Fideos con salsa",
-        optionB: "Puré con algo rico"
+        category: "Complicidad / dinámica",
+        question: "Complicidad / dinámica",
+        optionA: "Debate rápido riéndose hasta tarde 🗣️😂",
+        optionB: "Abrazo largo en silencio sin decir nada 🤗✨"
       },
       {
-        question: "Plan de tarde libre:",
-        optionA: "Manta, sillón y serie",
-        optionB: "Salir a dar una vuelta"
+        category: "Relación / planes",
+        question: "Relación / planes",
+        optionA: "Fin de semana de escapada/paseo juntos 🚗🌲",
+        optionB: "Maratón de series/pelis con picoteo en casa 🍿🛋️"
       },
       {
-        question: "Antojo dulce rápido:",
-        optionA: "Chocolate",
-        optionB: "Mini donas o helado"
+        category: "Magia / Slytherin",
+        question: "Magia / Slytherin",
+        optionA: "Plan astuto y bien calculado de Slytherin 🐍♟️",
+        optionB: "Improvisación total saltándose las reglas ⚡🎲"
       },
       {
-        question: "Para cerrar la noche:",
-        optionA: "Dormir temprano abrazados",
-        optionB: "Quedarnos conversando"
+        category: "Cuidado / mimos",
+        question: "Cuidado / mimos",
+        optionA: "Que te consientan con masajes/regaloneo cuando estás cansada 💆‍♀️💛",
+        optionB: "Que te preparen algo rico para comer/tomar 🍵🍰"
+      },
+      {
+        category: "Ritmo de cita",
+        question: "Ritmo de cita",
+        optionA: "Panorama improvisado sobre la marcha ✨",
+        optionB: "Plan ya armado de antes 📋"
       }
     ],
     voucher: null
   },
   7: {
-    title: "Día 7: Justo antes de preguntarte",
+    title: "Día 7: El día del museo",
     icon: "💗",
     romantic: true,
-    image: "assets/dia7.svg",
+    image: "assets/dia7.jpg",
     message:
-      "Esta foto guarda exactamente lo que sentía ese día del museo antes de pedirte pololeo en tu pieza: nervioso y feliz a la vez, sabiendo que quería empezar esta historia contigo.",
+      "Esta foto es de cuando fuimos al museo, justo antes de pedirte pololeo en tu pieza. Estaba muy nervioso y contentísimo de pasar el día contigo y sacarte mil fotos, pero por dentro estaba a mil planificando todo y tratando de que no notaras nada. Fue uno de los mejores días de mi vida porque ese día te convertiste en mi novia, y cuando me dijiste que sí sentí una alegría y una emoción enormes que nunca voy a olvidar.",
     voucher: null
   },
   8: {
@@ -109,21 +122,27 @@ const DAYS_CONTENT = {
     image: null,
     message: "Tú eliges la película (sin reclamos) y yo pongo todo lo demás.",
     voucher: {
+      kicker: "TICKET OFICIAL · FUNCIÓN PRIVADA",
       title: "VALE POR NOCHE DE PELÍCULA EN CASA",
       description:
-        "Incluye palomitas, picoteo, algo rico para tomar, manta y pausa oficial."
+        "Incluye palomitas, picoteo, algo rico para tomar, manta y pausa oficial.",
+      stubIcon: "🍿",
+      code: "TICKET #08"
     }
   },
   9: {
-    title: "Día 9: Cena sorpresa",
+    title: "Día 9: Salida a una cena sorpresa",
     icon: "✨",
     image: null,
     message:
       "Ya tengo pensado un lugar especial para llevarte a comer rico. Puedes canjearlo en cualquier día según cómo se den las fechas complejas de diciembre.",
     voucher: {
-      title: "VALE POR CENA SORPRESA",
+      kicker: "TICKET OFICIAL · INVITACIÓN ESPECIAL",
+      title: "VALE POR SALIDA A UNA CENA SORPRESA",
       description:
-        "Canjeable en cualquier día que tú decidas y nos acomode mejor."
+        "Canjeable en cualquier día que tú decidas y nos acomode mejor.",
+      stubIcon: "🍽️",
+      code: "TICKET #09"
     }
   },
   10: {
