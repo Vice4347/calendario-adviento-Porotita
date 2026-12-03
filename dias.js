@@ -166,62 +166,72 @@ const DAYS_CONTENT = {
     title: "Día 12: Rompecabezas de nuestra historia",
     icon: "🧩",
     gameType: "puzzleTrivia",
-    revealImage: "assets/dia12.svg",
+    revealImage: "assets/dia12.jpg",
     revealMessage: "¡Completaste todas las piezas! Cada recuerdo contigo vale oro 💚",
     questions: [
       {
-        question: "1. ¿En qué curso estábamos cuando nos conocimos?",
-        options: ["Cuarto básico", "Séptimo básico", "Primero medio"],
-        correctIndex: 0
-      },
-      {
-        question: "2. ¿Cuál fue el dulce después de aquel paseo al museo y la playa?",
-        options: ["Churros", "Mini donas", "Waffles"],
-        correctIndex: 1
-      },
-      {
-        question: "3. ¿Dónde te pedí que fueras mi polola?",
-        options: ["En la playa", "En el cine", "En tu pieza"],
+        question: "1. ¿A qué museo te llevé antes de pedirte pololeo?",
+        options: [
+          "Museo Nacional de Historia Natural",
+          "Museo de Artes Visuales",
+          "Museo Nacional de Bellas Artes"
+        ],
         correctIndex: 2
       },
       {
-        question: "4. ¿Cuál es nuestra casa de Hogwarts?",
-        options: ["Slytherin", "Gryffindor", "Ravenclaw"],
+        question: "2. ¿En qué curso nos vimos por primera vez?",
+        options: [
+          "3ro Básico",
+          "4to Básico",
+          "5to Básico"
+        ],
+        correctIndex: 1
+      },
+      {
+        question: "3. ¿Qué te regalé para Navidad del 2025?",
+        options: [
+          "Set de Bubbaloo",
+          "Calendario de adviento con cosas de maquillaje, etc.",
+          "Un vaper"
+        ],
         correctIndex: 0
       },
       {
-        question: "5. ¿Qué nos gusta compartir en casa en una tarde tranquila?",
-        options: ["Ver películas juntos", "Hacer trámites", "Quedarnos callados"],
-        correctIndex: 0
-      },
-      {
-        question: "6. ¿Quién es la mujer que quiero para mi vida?",
-        options: ["Tú, mi Porotita", "Nadie más", "Solo en sueños"],
-        correctIndex: 0
+        question: "4. ¿Cuándo fue la primera vez que fuimos a Quintero juntos?",
+        options: [
+          "Para verano",
+          "Para tu cumpleaños",
+          "Para vacaciones de invierno"
+        ],
+        correctIndex: 1
       }
     ],
     voucher: null
   },
   13: {
-    title: "Día 13: Búsqueda del tesoro",
-    icon: "🔍",
-    image: null,
+    title: "Día 13: Nuestra canción · TQM",
+    icon: "🎵",
+    romantic: true,
+    image: "assets/dia13.jpg",
+    audio: "assets/dia13.mp3",
+    spotifyUrl: "https://open.spotify.com/intl-es/track/3D1xroTmM8PYOcSEhuhhPz?si=7fd21453aa1d45c5",
     message:
-      "Sigue la pista para encontrar un detallito real escondido: busca al interior de tu clóset y mira bien.",
-    voucher: {
-      title: "PISTA #1 · BÚSQUEDA DEL TESORO",
-      description: "Revisa al interior de tu clóset para encontrar tu sorpresa escondida."
-    }
+      "Esta canción representa muchas cosas de nosotros juntos, y aunque a veces no combinemos tan bien, te quiero y te amo mucho. Aunque te lo haya dicho miles de veces, te amo muchísimo con todas nuestras diferencias y nuestras complicaciones.",
+    voucher: null
   },
   14: {
-    title: "Día 14: Cero estrés",
+    title: "Día 14: Día de Spa · Cero estrés",
     icon: "🧖‍♀️",
     image: "assets/dia14.jpg",
-    message: "Un rato dedicado 100% a que descanses, te desconectes y te dejes regalonear.",
+    message:
+      "Un rato dedicado 100% a que descanses, te desconectes y te dejes regalonear.",
     voucher: {
-      title: "VALE POR DÍA DE MASAJE / RELAX",
+      kicker: "BOLETO OFICIAL · SPA & RELAX",
+      title: "VALE POR DÍA DE SPA SOLO PARA TU DISFRUTE",
       description:
-        "Descanso total, mascarilla facial y cero estrés para ti."
+        "Un día de spa solo para tu disfrute, con mascarilla facial, relajo, descanso total y cero estrés.",
+      stubIcon: "🧖‍♀️",
+      code: "SPA #14"
     }
   },
   15: {
@@ -294,14 +304,15 @@ const DAYS_CONTENT = {
     voucher: null
   },
   21: {
-    title: "Día 21: Nuestra canción",
-    icon: "🎵",
-    romantic: true,
-    image: "assets/dia13.jpg",
-    audio: "assets/dia13.mp3",
+    title: "Día 21: Búsqueda del tesoro",
+    icon: "🔍",
+    image: null,
     message:
-      "TQM — Rawayana. Elegí esta canción porque me recuerda nuestra complicidad y lo mucho que te quiero.",
-    voucher: null
+      "Sigue la pista para encontrar un detallito real escondido: busca al interior de tu clóset y mira bien.",
+    voucher: {
+      title: "PISTA #1 · BÚSQUEDA DEL TESORO",
+      description: "Revisa al interior de tu clóset para encontrar tu sorpresa escondida."
+    }
   },
   22: {
     title: "Día 22: ¿Qué preferirías?",
