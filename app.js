@@ -551,8 +551,86 @@ function renderTimelineGame(container, data) {
   let pIdx = 0;
 
   const box = document.createElement("div");
-  box.className = "mini-game-box";
+  box.className = "mini-game-box timeline-story-box";
   container.appendChild(box);
+
+  function buildInterleavedStory(ph) {
+    const imgs = ph.images || [];
+    const rawText = (ph.text || "").trim();
+    if (!rawText) {
+      return imgs
+        .map(
+          (src, idx) => `
+          <figure class="timeline-story-figure">
+            <img src="${src}" alt="${ph.label} — foto ${idx + 1}" loading="lazy" />
+          </figure>`
+        )
+        .join("");
+    }
+
+    // Split text into sentences to weave photos naturally between the reading flow
+    const sentences = rawText
+      .split(/(?<=[.!?…])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (!imgs.length) {
+      return `<p class="timeline-story-text">${rawText}</p>`;
+    }
+
+    if (sentences.length <= 1) {
+      return `
+        <p class="timeline-story-text">${rawText}</p>
+        ${imgs
+          .map(
+            (src, idx) => `
+          <figure class="timeline-story-figure">
+            <img src="${src}" alt="${ph.label} — foto ${idx + 1}" loading="lazy" />
+          </figure>`
+          )
+          .join("")}
+      `;
+    }
+
+    // Distribute photos evenly between text chunks so photos appear while scrolling through the text
+    const chunkCount = imgs.length + 1;
+    const chunks = [];
+    let cursor = 0;
+    for (let c = 0; c < chunkCount; c++) {
+      const remainingSentences = sentences.length - cursor;
+      const remainingChunks = chunkCount - c;
+      const take = Math.max(1, Math.ceil(remainingSentences / remainingChunks));
+      const slice = sentences.slice(cursor, cursor + take);
+      cursor += take;
+      if (slice.length) {
+        chunks.push(slice.join(" "));
+      }
+    }
+    if (cursor < sentences.length) {
+      const extra = sentences.slice(cursor).join(" ");
+      if (chunks.length) {
+        chunks[chunks.length - 1] += " " + extra;
+      } else {
+        chunks.push(extra);
+      }
+    }
+
+    let html = "";
+    const maxLen = Math.max(chunks.length, imgs.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (i < chunks.length) {
+        html += `<p class="timeline-story-text">${chunks[i]}</p>`;
+      }
+      if (i < imgs.length) {
+        html += `
+          <figure class="timeline-story-figure">
+            <img src="${imgs[i]}" alt="${ph.label} — foto ${i + 1}" loading="lazy" />
+          </figure>
+        `;
+      }
+    }
+    return html;
+  }
 
   function draw() {
     const ph = phases[pIdx];
@@ -565,13 +643,12 @@ function renderTimelineGame(container, data) {
           )
           .join("")}
       </div>
-      <div class="timeline-photos-grid">
-        ${(ph.images || []).map((src) => `<img src="${src}" alt="${ph.label}" loading="lazy" />`).join("")}
+      <div class="timeline-story-flow">
+        ${buildInterleavedStory(ph)}
       </div>
-      <p style="text-align:left;font-size:0.94rem;line-height:1.65;color:var(--parchment);white-space:pre-line;">${ph.text}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.85rem;">
+      <div class="timeline-controls-bar">
         <button type="button" class="action-mini-btn" id="tlPrev" ${pIdx === 0 ? "disabled style='opacity:0.4;'" : ""}>← Anterior</button>
-        <span style="font-size:0.78rem;color:var(--silver-muted);">${pIdx + 1} / ${phases.length}</span>
+        <span class="timeline-step-counter">${pIdx + 1} / ${phases.length}</span>
         <button type="button" class="action-mini-btn" id="tlNext">${pIdx < phases.length - 1 ? "Siguiente →" : "Listo ✨"}</button>
       </div>
     `;
@@ -580,6 +657,7 @@ function renderTimelineGame(container, data) {
       btn.addEventListener("click", () => {
         pIdx = Number(btn.dataset.i);
         draw();
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
 
@@ -588,6 +666,7 @@ function renderTimelineGame(container, data) {
       prev.addEventListener("click", () => {
         pIdx -= 1;
         draw();
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     }
 
@@ -595,6 +674,7 @@ function renderTimelineGame(container, data) {
       if (pIdx < phases.length - 1) {
         pIdx += 1;
         draw();
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         document.getElementById("day-modal").classList.add("hidden");
       }
@@ -603,7 +683,6 @@ function renderTimelineGame(container, data) {
 
   draw();
 }
-
 function openDayModal(day) {
   const data = DAYS_CONTENT[day] || {
     title: `Día ${day}`,
