@@ -150,7 +150,7 @@ const DAYS_CONTENT = {
     icon: "🎵",
     romantic: true,
     image: "assets/dia13.jpg",
-    audio: "assets/TQM - Rawayana.mp3",
+    audio: "assets/dia13.mp3",
     spotifyUrl: "https://open.spotify.com/intl-es/track/3D1xroTmM8PYOcSEhuhhPz?si=7fd21453aa1d45c5",
     message:
       "Esta canción representa muchas cosas de nosotros juntos, y aunque a veces no combinemos tan bien, te quiero y te amo mucho. Aunque te lo haya dicho miles de veces, te amo muchísimo con todas nuestras diferencias y nuestras complicaciones.",
