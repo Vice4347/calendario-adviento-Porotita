@@ -146,7 +146,7 @@ const DAYS_CONTENT = {
     }
   },
   10: {
-    title: "Día 10: Nuestra canción · TQM",
+    title: "Día 10: Te dedico esta canción · TQM",
     icon: "🎵",
     romantic: true,
     image: "assets/dia13.jpg",
@@ -304,7 +304,7 @@ const DAYS_CONTENT = {
     voucher: null
   },
   20: {
-    title: "Día 20: Nuestros inicios",
+    title: "Día 20: Día de Princesa",
     icon: "🃏",
     image: null,
     message: "Un comodín especial para que te relajes por completo y dejes todo en mis manos.",
