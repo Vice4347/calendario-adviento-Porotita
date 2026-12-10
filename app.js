@@ -420,10 +420,23 @@ function renderPuzzleGame(container, day, data) {
   const positions = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
 
   function draw() {
+    const isCompleted = solved >= questions.length;
     const unlockedCells = Math.min(4, solved);
+
+    if (isCompleted) {
+      box.innerHTML = `
+        <div class="mini-game-step">¡ROMPECABEZAS COMPLETADO!</div>
+        <div class="puzzle-board completed-board">
+          <img class="puzzle-completed-photo" src="${data.revealImage}" alt="${data.title}" />
+        </div>
+        <p class="mini-game-q">${data.revealMessage || "¡Lo lograste!"}</p>
+      `;
+      return;
+    }
+
     const gridHtml = [0, 1, 2, 3]
       .map((i) => {
-        const isOpen = solved >= questions.length || i < unlockedCells;
+        const isOpen = i < unlockedCells;
         return `<div class="puzzle-cell ${isOpen ? "" : "hidden-cell"}" style="${
           isOpen
             ? `background-image:url('${data.revealImage}');background-position:${positions[i]};`
@@ -431,15 +444,6 @@ function renderPuzzleGame(container, day, data) {
         }">${isOpen ? "" : "?"}</div>`;
       })
       .join("");
-
-    if (solved >= questions.length) {
-      box.innerHTML = `
-        <div class="mini-game-step">¡ROMPECABEZAS COMPLETADO!</div>
-        <div class="puzzle-board">${gridHtml}</div>
-        <p class="mini-game-q">${data.revealMessage || "¡Lo lograste!"}</p>
-      `;
-      return;
-    }
 
     const q = questions[solved];
     box.innerHTML = `
@@ -458,11 +462,17 @@ function renderPuzzleGame(container, day, data) {
         if (Number(b.dataset.i) === q.correctIndex) {
           solved += 1;
           if (solved >= questions.length) {
-            recordGameAnswers(day, data.title, { completed: true });
+            recordGameAnswers(day, data.title, {
+              completed: true,
+              totalQuestions: questions.length
+            });
+            showToast("¡Completaste el rompecabezas! 🧩");
+          } else {
+            showToast("¡Correcto! Se desbloqueó una pieza ✨");
           }
           draw();
         } else {
-          showToast("Casi… ¡prueba otra opción! 🐍");
+          showToast("Casi… inténtalo de nuevo 😉");
         }
       });
     });
@@ -470,81 +480,6 @@ function renderPuzzleGame(container, day, data) {
 
   draw();
 }
-
-function renderSongPlayer(container, data) {
-  const box = document.createElement("div");
-  box.className = "song-player-card";
-
-  const formatTime = (sec) => {
-    if (!Number.isFinite(sec) || sec < 0) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60).toString().padStart(2, "0");
-    return `${m}:${s}`;
-  };
-
-  box.innerHTML = `
-    <div class="song-player-controls">
-      <button type="button" class="song-play-btn" id="songPlayBtn" aria-label="Reproducir o pausar">▶</button>
-      <div class="song-progress-col">
-        <input type="range" id="songSeekBar" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción" />
-        <div class="song-time-row">
-          <span id="songCurrentTime">0:00</span>
-          <span id="songDurationTime">0:00</span>
-        </div>
-      </div>
-    </div>
-    <audio id="songAudioEl" preload="metadata" src="${data.audio || ""}"></audio>
-    ${
-      data.spotifyUrl
-        ? `<a class="spotify-open-btn" href="${data.spotifyUrl}" target="_blank" rel="noopener noreferrer">Abrir en Spotify 🎧</a>`
-        : ""
-    }
-  `;
-
-  container.appendChild(box);
-
-  const audioEl = box.querySelector("#songAudioEl");
-  const playBtn = box.querySelector("#songPlayBtn");
-  const seekBar = box.querySelector("#songSeekBar");
-  const currentEl = box.querySelector("#songCurrentTime");
-  const durationEl = box.querySelector("#songDurationTime");
-
-  if (!audioEl || !data.audio) return;
-
-  audioEl.addEventListener("loadedmetadata", () => {
-    durationEl.textContent = formatTime(audioEl.duration);
-  });
-
-  playBtn.addEventListener("click", () => {
-    if (audioEl.paused) {
-      audioEl.play().catch(() => showToast("No se pudo reproducir el audio."));
-      playBtn.textContent = "❚❚";
-    } else {
-      audioEl.pause();
-      playBtn.textContent = "▶";
-    }
-  });
-
-  audioEl.addEventListener("timeupdate", () => {
-    if (audioEl.duration) {
-      seekBar.value = String((audioEl.currentTime / audioEl.duration) * 100);
-      currentEl.textContent = formatTime(audioEl.currentTime);
-    }
-  });
-
-  seekBar.addEventListener("input", () => {
-    if (audioEl.duration) {
-      audioEl.currentTime = (Number(seekBar.value) / 100) * audioEl.duration;
-    }
-  });
-
-  audioEl.addEventListener("ended", () => {
-    playBtn.textContent = "▶";
-    seekBar.value = "0";
-    currentEl.textContent = "0:00";
-  });
-}
-
 function renderTimelineGame(container, data) {
   const phases = data.phases || [];
   if (!phases.length) return;
@@ -815,13 +750,35 @@ function openDayModal(day) {
   }
 
   if (data.specialBadge) {
+    const isMint = (data.specialBadge.styleClass || "") === "mint-card";
     const badge = document.createElement("div");
     badge.className = `special-badge-card ${data.specialBadge.styleClass || "vip-card"}`;
-    badge.innerHTML = `
-      <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.15em;margin-bottom:0.4rem;opacity:0.9;">${data.specialBadge.label || "VALE ESPECIAL"}</div>
-      <h3>${data.specialBadge.title || ""}</h3>
-      <p style="font-size:0.88rem;">${data.specialBadge.subtitle || ""}</p>
-    `;
+    if (isMint) {
+      badge.innerHTML = `
+        <div class="gift-card-shine" aria-hidden="true"></div>
+        <div class="gift-card-layout">
+          <div class="gift-card-main">
+            <div class="gift-card-top-row">
+              <span class="gift-card-kicker">${data.specialBadge.label || "GIFT CARD"}</span>
+              <span class="gift-card-pill">ANTOJO VIP ✨</span>
+            </div>
+            <h3>${data.specialBadge.title || ""}</h3>
+            <p>${data.specialBadge.subtitle || ""}</p>
+          </div>
+          <div class="gift-card-stub">
+            <span class="gift-card-stub-emoji">🛍️</span>
+            <span class="gift-card-stub-tag">SAN CAMILO</span>
+            <span class="gift-card-stub-code">GIFT #15</span>
+          </div>
+        </div>
+      `;
+    } else {
+      badge.innerHTML = `
+        <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.15em;margin-bottom:0.4rem;opacity:0.9;">${data.specialBadge.label || "VALE ESPECIAL"}</div>
+        <h3>${data.specialBadge.title || ""}</h3>
+        <p style="font-size:0.88rem;">${data.specialBadge.subtitle || ""}</p>
+      `;
+    }
     mediaContainer.appendChild(badge);
   }
 

@@ -972,16 +972,159 @@ body {
 }
 
 .special-badge-card.mint-card {
-  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 65%, #6ee7b7 100%);
-  color: #064e3b;
-  border-color: #10b981;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(214, 178, 110, 0.24) 0%, transparent 45%),
+    linear-gradient(135deg, #103b2c 0%, #09231a 58%, #13281e 100%);
+  color: var(--parchment);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58), 0 0 22px rgba(52, 211, 153, 0.22);
+}
+
+.special-badge-card.mint-card .gift-card-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(214, 178, 110, 0.14) 55%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.special-badge-card.mint-card .gift-card-layout {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.special-badge-card.mint-card .gift-card-main {
+  flex: 1;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.special-badge-card.mint-card .gift-card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.special-badge-card.mint-card .gift-card-kicker {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+
+.special-badge-card.mint-card .gift-card-pill {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(214, 178, 110, 0.16);
+  border: 1px solid rgba(214, 178, 110, 0.45);
+  color: var(--gold-antique);
 }
 
 .special-badge-card.mint-card h3 {
-  color: #022c22;
+  color: #fef3c7;
   font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
-  margin-bottom: 0.35rem;
+  font-size: 1.16rem;
+  line-height: 1.28;
+  margin: 0.1rem 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.special-badge-card.mint-card p {
+  color: #d1fae5;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.special-badge-card.mint-card .gift-card-stub {
+  width: 88px;
+  background: linear-gradient(180deg, #166534 0%, #092c18 100%);
+  border-left: 2px dashed rgba(214, 178, 110, 0.65);
+  padding: 0.75rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.special-badge-card.mint-card .gift-card-stub::before,
+.special-badge-card.mint-card .gift-card-stub::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0d1f18;
+  border: 1.5px solid var(--gold-antique);
+}
+
+.special-badge-card.mint-card .gift-card-stub::before {
+  top: -7px;
+}
+
+.special-badge-card.mint-card .gift-card-stub::after {
+  bottom: -7px;
+}
+
+.special-badge-card.mint-card .gift-card-stub-emoji {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.special-badge-card.mint-card .gift-card-stub-tag {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #a7f3d0;
+}
+
+.special-badge-card.mint-card .gift-card-stub-code {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gold-antique);
+}
+
+@media (max-width: 460px) {
+  .special-badge-card.mint-card .gift-card-layout {
+    flex-direction: column;
+  }
+  .special-badge-card.mint-card .gift-card-stub {
+    width: 100%;
+    flex-direction: row;
+    gap: 0.5rem;
+    border-left: none;
+    border-top: 2px dashed rgba(214, 178, 110, 0.65);
+    padding: 0.55rem 0.75rem;
+  }
+  .special-badge-card.mint-card .gift-card-stub::before,
+  .special-badge-card.mint-card .gift-card-stub::after {
+    display: none;
+  }
 }
 
 .special-badge-card.vip-card {
@@ -1087,6 +1230,21 @@ body {
   overflow: hidden;
   border: 2px solid var(--gold-antique);
   background: #07110d;
+}
+
+.puzzle-board.completed-board {
+  display: block;
+  gap: 0;
+  line-height: 0;
+}
+
+.puzzle-completed-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .puzzle-cell {
