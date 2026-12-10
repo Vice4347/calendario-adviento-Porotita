@@ -146,7 +146,7 @@ const DAYS_CONTENT = {
     }
   },
   10: {
-    title: "Día 10: Te dedico esta canción · TQM",
+    title: "Día 10: Nuestra canción · TQM",
     icon: "🎵",
     romantic: true,
     image: "assets/dia13.jpg",
@@ -211,12 +211,15 @@ const DAYS_CONTENT = {
     voucher: null
   },
   13: {
-    title: "Día 13: Un video especial para ti",
-    icon: "🎥",
-    videoUrl: "",
-    placeholderText:
-      "Aquí irá tu video especial (por ejemplo assets/dia10.mp4 o enlace). Cuando lo tengas listo, pon su ruta en videoUrl dentro de dias.js.",
-    message: "Un saludo especial guardado para este día.",
+    title: "Día 13: El universo en el que coincidimos ✨",
+    icon: "🌌",
+    portrait: true,
+    image: "assets/mapa-estelar-dia13.png",
+    downloadUrl: "assets/mapa-estelar-dia13.png",
+    downloadName: "mapa-estelar-dia13.png",
+    downloadLabel: "Descargar mapa estelar 📥",
+    message:
+      "Así estaba el cielo en Maipú el 4 de enero de 2026 a las 20:45, el día en que coincidimos y empezó a escribirse nuestra historia.",
     voucher: null
   },
   14: {

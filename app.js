@@ -741,7 +741,51 @@ function openDayModal(day) {
     const img = document.createElement("img");
     img.src = data.image;
     img.alt = data.title;
+    if (day === 10 || day === 13 || data.portrait) {
+      img.classList.add("portrait-photo");
+    }
+    img.addEventListener("load", () => {
+      if (img.naturalHeight > img.naturalWidth * 1.25) {
+        img.classList.add("portrait-photo");
+      }
+    });
     mediaContainer.appendChild(img);
+  }
+
+  if (data.downloadUrl) {
+    const dlWrap = document.createElement("div");
+    dlWrap.className = "media-download-wrap";
+    const dlLink = document.createElement("a");
+    dlLink.className = "download-map-btn";
+    dlLink.href = data.downloadUrl;
+    dlLink.setAttribute("download", data.downloadName || "mapa-estelar-dia13.png");
+    dlLink.textContent = data.downloadLabel || "Descargar mapa estelar 📥";
+
+    dlLink.addEventListener("click", async (ev) => {
+      // Intenta descarga directa vía blob para evitar que algunos navegadores solo abran la imagen
+      if (window.location.protocol !== "file:") {
+        try {
+          const resp = await fetch(data.downloadUrl, { cache: "no-store" });
+          if (resp.ok) {
+            ev.preventDefault();
+            const blob = await resp.blob();
+            const objUrl = URL.createObjectURL(blob);
+            const tmp = document.createElement("a");
+            tmp.href = objUrl;
+            tmp.download = data.downloadName || "mapa-estelar-dia13.png";
+            document.body.appendChild(tmp);
+            tmp.click();
+            tmp.remove();
+            setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+          }
+        } catch {
+          // Si falla fetch, deja que el enlace nativo con atributo download actúe
+        }
+      }
+    });
+
+    dlWrap.appendChild(dlLink);
+    mediaContainer.appendChild(dlWrap);
   }
 
   if (data.audio) {
