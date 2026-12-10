@@ -402,9 +402,9 @@ const DAYS_CONTENT = {
         id: "antes",
         label: "Antes",
         images: [
-          "assets/dia23-antes-1.jpg",
-          "assets/dia23-antes-2.jpg",
-          "assets/dia23-antes-3.jpg"
+          "assets/dia23(1)antes.jpg",
+          "assets/dia23(2)antes.jpg",
+          "assets/dia23(3)antes.jpg"
         ],
         text:
           "Esto éramos nosotros antes de conocernos y en nuestra primera foto, en nuestra foto más antigua. Tan pequeños y tan inocentes, sin imaginar hasta dónde llegaríamos el día de hoy. Ni ese niño de esa foto ni esa niñita con lentes se imaginarían todo lo que vendría ni que terminaríamos juntos. Esa primera foto nunca se pensó creyendo que hoy día estaríamos en pareja, ni siquiera estaba planificada una Aylin. Es increíble ver cómo han cambiado las cosas hasta ahora y pensar que estos fueron nuestros inicios cuando pequeños, desde nuestra foto más antigua hasta dónde estamos hoy."
@@ -413,8 +413,8 @@ const DAYS_CONTENT = {
         id: "proceso",
         label: "El proceso",
         images: [
-          "assets/dia23-proceso-1.jpg",
-          "assets/dia23-proceso-2.jpg"
+          "assets/dia23(4)proceso.jpg",
+          "assets/dia23(5)proceso.jpg"
         ],
         text:
           "En estas fotos ya éramos amigos y teníamos una amistad muy bonita, donde nos conversábamos todo. Esa foto con los otros chiquillos fue como nuestro primer paseo juntos, y luego irnos a ese carrete en la casa de la mía todo como amigos, sin imaginar que el día de mañana íbamos a ser pareja. Me encanta ver esa foto con esas caras locas disfrutando tanto; agradezco mucho haber tenido esa amistad contigo y seguir siendo amigos, porque quizás si nunca hubiéramos sido los amigos que fuimos y por la razón en que nos conocimos, no hubiéramos llegado hasta donde estamos hoy. Atesoro mucho estos recuerdos de esta salida y estas fotos, que son pocas, pero me llevan directo a ese momento en que éramos solo amigos, y agradezco que esa cercanía no se haya perdido hasta el día de hoy."
@@ -423,9 +423,9 @@ const DAYS_CONTENT = {
         id: "ahora",
         label: "Ahora",
         images: [
-          "assets/dia23-ahora-1.jpg",
-          "assets/dia23-ahora-2.jpg",
-          "assets/dia23-ahora-3.jpg"
+          "assets/dia23(6)ahora.jpg",
+          "assets/dia23(7)ahora.jpg",
+          "assets/dia23(8)ahora.jpg"
         ],
         text:
           "Qué increíble cómo ahora estamos en esto: en esa primera foto luego de nuestro primer beso y de pasar nuestra primera noche juntos, luego todo ese conjunto de fotos con el que te pedí pololeo donde me dijiste que sí, y ahora estar aquí comiendo juntos en esa última foto, disfrutando, compartiendo y comprando regalos de Navidad para nuestra hija. Es increíble cómo hemos llegado hasta aquí y, revisando todas estas fotos, me quedo asombrado de cómo partimos en esa primera foto con filtro de perro hasta dónde estamos hoy. ¿Cuántos años han pasado? Quién diría que íbamos a llegar acá. Han pasado tantas personas en nuestras vidas, tantos amigos y tantos grupos, y nosotros seguimos acá, juntos desde chiquititos. Han pasado miles de personas y los únicos que nos hemos quedado juntos somos tú y yo, y me encanta que así sea porque eres la mujer que quiero para mi vida. Ojalá este ahora también siga siendo así en un futuro, donde seamos felices tú y yo, tan feliz como me haces ahora."
