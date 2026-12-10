@@ -211,7 +211,7 @@ const DAYS_CONTENT = {
     voucher: null
   },
   13: {
-    title: "Día 13: El universo en el que coincidimos ✨",
+    title: "Día 13: Nuestro mapa de pololeo ✨",
     icon: "🌌",
     portrait: true,
     image: "assets/mapa-estelar-dia13.png",
@@ -219,7 +219,7 @@ const DAYS_CONTENT = {
     downloadName: "mapa-estelar-dia13.png",
     downloadLabel: "Descargar mapa estelar 📥",
     message:
-      "Así estaba el cielo en Maipú el 4 de enero de 2026 a las 20:45, el día en que coincidimos y empezó a escribirse nuestra historia.",
+      "Así estaba el cielo el día en que me aceptaste como tu novio y empezó a escribirse nuestra historia.",
     voucher: null
   },
   14: {
