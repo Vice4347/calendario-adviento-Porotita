@@ -146,12 +146,14 @@ const DAYS_CONTENT = {
     }
   },
   10: {
-    title: "Día 10: Un video especial para ti",
-    icon: "🎥",
-    videoUrl: "",
-    placeholderText:
-      "Aquí irá tu video especial (por ejemplo assets/dia10.mp4 o enlace). Cuando lo tengas listo, pon su ruta en videoUrl dentro de dias.js.",
-    message: "Un saludo especial guardado para este día.",
+    title: "Día 10: Nuestra canción · TQM",
+    icon: "🎵",
+    romantic: true,
+    image: "assets/dia13.jpg",
+    audio: "assets/dia13.mp3",
+    spotifyUrl: "https://open.spotify.com/intl-es/track/3D1xroTmM8PYOcSEhuhhPz?si=7fd21453aa1d45c5",
+    message:
+      "Esta canción representa muchas cosas de nosotros juntos, y aunque a veces no combinemos tan bien, te quiero y te amo mucho. Aunque te lo haya dicho miles de veces, te amo muchísimo con todas nuestras diferencias y nuestras complicaciones.",
     voucher: null
   },
   11: {
@@ -209,14 +211,12 @@ const DAYS_CONTENT = {
     voucher: null
   },
   13: {
-    title: "Día 13: Nuestra canción · TQM",
-    icon: "🎵",
-    romantic: true,
-    image: "assets/dia13.jpg",
-    audio: "assets/dia13.mp3",
-    spotifyUrl: "https://open.spotify.com/intl-es/track/3D1xroTmM8PYOcSEhuhhPz?si=7fd21453aa1d45c5",
-    message:
-      "Esta canción representa muchas cosas de nosotros juntos, y aunque a veces no combinemos tan bien, te quiero y te amo mucho. Aunque te lo haya dicho miles de veces, te amo muchísimo con todas nuestras diferencias y nuestras complicaciones.",
+    title: "Día 13: Un video especial para ti",
+    icon: "🎥",
+    videoUrl: "",
+    placeholderText:
+      "Aquí irá tu video especial (por ejemplo assets/dia10.mp4 o enlace). Cuando lo tengas listo, pon su ruta en videoUrl dentro de dias.js.",
+    message: "Un saludo especial guardado para este día.",
     voucher: null
   },
   14: {
