@@ -146,7 +146,7 @@ const DAYS_CONTENT = {
     }
   },
   10: {
-    title: "Día 10: Nuestra canción · TQM",
+    title: "Día 10: Te dedico esta canción · TQM",
     icon: "🎵",
     romantic: true,
     image: "assets/dia13.jpg",
