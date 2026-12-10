@@ -618,6 +618,80 @@ function renderTimelineGame(container, data) {
 
   draw();
 }
+function renderSongPlayer(container, data) {
+  const box = document.createElement("div");
+  box.className = "song-player-card";
+
+  const formatTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60).toString().padStart(2, "0");
+    return `${m}:${s}`;
+  };
+
+  box.innerHTML = `
+    <div class="song-player-controls">
+      <button type="button" class="song-play-btn" id="songPlayBtn" aria-label="Reproducir o pausar">▶</button>
+      <div class="song-progress-col">
+        <input type="range" id="songSeekBar" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción" />
+        <div class="song-time-row">
+          <span id="songCurrentTime">0:00</span>
+          <span id="songDurationTime">0:00</span>
+        </div>
+      </div>
+    </div>
+    <audio id="songAudioEl" preload="metadata" src="${data.audio || ""}"></audio>
+    ${
+      data.spotifyUrl
+        ? `<a class="spotify-open-btn" href="${data.spotifyUrl}" target="_blank" rel="noopener noreferrer">Abrir en Spotify 🎧</a>`
+        : ""
+    }
+  `;
+
+  container.appendChild(box);
+
+  const audioEl = box.querySelector("#songAudioEl");
+  const playBtn = box.querySelector("#songPlayBtn");
+  const seekBar = box.querySelector("#songSeekBar");
+  const currentEl = box.querySelector("#songCurrentTime");
+  const durationEl = box.querySelector("#songDurationTime");
+
+  if (!audioEl || !data.audio) return;
+
+  audioEl.addEventListener("loadedmetadata", () => {
+    durationEl.textContent = formatTime(audioEl.duration);
+  });
+
+  playBtn.addEventListener("click", () => {
+    if (audioEl.paused) {
+      audioEl.play().catch(() => showToast("No se pudo reproducir el audio."));
+      playBtn.textContent = "❚❚";
+    } else {
+      audioEl.pause();
+      playBtn.textContent = "▶";
+    }
+  });
+
+  audioEl.addEventListener("timeupdate", () => {
+    if (audioEl.duration) {
+      seekBar.value = String((audioEl.currentTime / audioEl.duration) * 100);
+      currentEl.textContent = formatTime(audioEl.currentTime);
+    }
+  });
+
+  seekBar.addEventListener("input", () => {
+    if (audioEl.duration) {
+      audioEl.currentTime = (Number(seekBar.value) / 100) * audioEl.duration;
+    }
+  });
+
+  audioEl.addEventListener("ended", () => {
+    playBtn.textContent = "▶";
+    seekBar.value = "0";
+    currentEl.textContent = "0:00";
+  });
+}
+
 function openDayModal(day) {
   const data = DAYS_CONTENT[day] || {
     title: `Día ${day}`,
