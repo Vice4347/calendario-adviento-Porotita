@@ -161,7 +161,7 @@ const DAYS_CONTENT = {
     icon: "🎨",
     image: "assets/dia11.svg",
     message:
-      "Este espacio está preparado para el dibujo especial que hiciste con dedicatoria corta para ella.",
+      "Este espacio está preparado para el regalo de hoy, pero si ves esto de seguro que el vicente se atraso y esta corriendo para rellenar este espacio lo antes posible, vuelbe en unos minutos o cuando el te avise. Y recuerda que lo bueno llega tarde.",
     voucher: null
   },
   12: {
