@@ -159,9 +159,9 @@ const DAYS_CONTENT = {
   11: {
     title: "Día 11: Dibujo especial",
     icon: "🎨",
-    image: "assets/dia11.svg",
+    image: "assets/dia11.jpeg",
     message:
-      "Este espacio está preparado para el regalo de hoy, pero si ves esto de seguro que el vicente se atraso y esta corriendo para rellenar este espacio lo antes posible, vuelbe en unos minutos o cuando el te avise. Y recuerda que lo bueno llega tarde.",
+      "Este dibujito es de cuando estabamos en la playa, me encanta la foto, creo que nos vemos hermosos los dos. Pronto recibiras esta foto dibujada por mi.",
     voucher: null
   },
   12: {
