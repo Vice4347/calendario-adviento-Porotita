@@ -159,9 +159,9 @@ const DAYS_CONTENT = {
   11: {
     title: "Día 11: Dibujo especial",
     icon: "🎨",
-    image: "assets/dia11.jpeg",
+    image: "assets/dia11.svg",
     message:
-      "Este dibujito es de cuando estabamos en la playa, me encanta la foto, creo que nos vemos hermosos los dos. Pronto recibiras esta foto dibujada por mi.",
+      "Este espacio está preparado para el dibujo especial que hiciste con dedicatoria corta para ella.",
     voucher: null
   },
   12: {
@@ -434,12 +434,15 @@ const DAYS_CONTENT = {
     voucher: null
   },
   24: {
-    title: "Día 24: Feliz Navidad, mi amor",
+    title: "Día 24: Feliz Navidad, mi amor 💘",
     icon: "🎄",
     romantic: true,
+    theme: "romantic-finale",
     image: "assets/dia24.svg",
     message:
-      "Llegamos al último día de este calendario, pero es solo una página más de todo lo que estamos construyendo juntos. Gracias por cada risa, por tu paciencia, por tu forma de querer y por compartir tu vida y la de Aylin conmigo.\n\n(Aquí puedes pegar tu carta larga definitiva de Navidad y reemplazar assets/dia24.svg por tu foto final).",
+      "Este es un proyecto que llevo preparando hace un rato. Aún está en fase de prototipo, pero no quería dejarte sin nada el día de hoy y quiero mostrarte lo que he estado armando para ti.\n\nLo hice con muchísimo amor, porque sé que te encantan este tipo de juegos y quería que tuvieras algo lindo para divertirte jugando en tu tablet o en tu celular. Al tocar el botón de abajo se abre el juego en la web ✨",
+    linkUrl: "https://vice4347.github.io/Little-Us/",
+    linkLabel: "Jugar Little Us 💘",
     voucher: null
   }
 };
