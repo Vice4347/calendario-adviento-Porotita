@@ -703,6 +703,7 @@ function openDayModal(day) {
 
   const modalCard = document.querySelector("#day-modal .modal-card");
   modalCard.classList.toggle("romantic-card", Boolean(data.romantic));
+  modalCard.classList.toggle("romantic-finale-card", data.theme === "romantic-finale");
   modalCard.classList.toggle("christmas-card", data.theme === "christmas");
   modalCard.classList.toggle("treasure-card", data.theme === "treasure");
 
@@ -759,6 +760,18 @@ function openDayModal(day) {
       }
     });
     mediaContainer.appendChild(img);
+  }
+
+  if (data.linkUrl) {
+    const linkWrap = document.createElement("div");
+    linkWrap.className = "day24-game-cta";
+    linkWrap.innerHTML = `
+      <span class="day24-prototype-pill">💗 Prototipo hecho con amor · Tablet / Celular</span>
+      <a class="romantic-game-btn" href="${data.linkUrl}" target="_blank" rel="noopener noreferrer">
+        ${data.linkLabel || "Abrir juego 💘"}
+      </a>
+    `;
+    mediaContainer.appendChild(linkWrap);
   }
 
   if (data.downloadUrl) {
