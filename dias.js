@@ -438,11 +438,12 @@ const DAYS_CONTENT = {
     icon: "🎄",
     romantic: true,
     theme: "romantic-finale",
-    image: "assets/dia24.svg",
+    image: null,
     message:
       "Este es un proyecto que llevo preparando hace un rato. Aún está en fase de prototipo, pero no quería dejarte sin nada el día de hoy y quiero mostrarte lo que he estado armando para ti.\n\nLo hice con muchísimo amor, porque sé que te encantan este tipo de juegos y quería que tuvieras algo lindo para divertirte jugando en tu tablet o en tu celular. Al tocar el botón de abajo se abre el juego en la web ✨",
     linkUrl: "https://vice4347.github.io/Little-Us/",
     linkLabel: "Jugar Little Us 💘",
     voucher: null
   }
+
 };
