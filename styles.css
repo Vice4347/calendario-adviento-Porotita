@@ -1923,3 +1923,55 @@ body {
   filter: brightness(1.06);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
+
+
+/* Día 24 · Juego romántico Little Us */
+.modal-card.romantic-finale-card {
+  border-color: rgba(255, 143, 177, 0.7);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.58),
+    0 0 42px rgba(255, 118, 162, 0.3);
+  background:
+    radial-gradient(circle at top, rgba(255, 143, 177, 0.22), transparent 60%),
+    var(--panel-bg, #0d1d18);
+}
+
+.day24-game-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.45rem 0 1.25rem;
+  text-align: center;
+}
+
+.day24-prototype-pill {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #ffd6e5;
+  background: rgba(255, 93, 143, 0.16);
+  border: 1px solid rgba(255, 143, 177, 0.45);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.romantic-game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.65rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4d88, #ff8fab 55%, #d6b26e);
+  box-shadow: 0 10px 26px rgba(255, 77, 136, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.romantic-game-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 32px rgba(255, 77, 136, 0.52);
+}
